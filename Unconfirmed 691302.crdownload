@@ -1,0 +1,34 @@
+// Mobile navigation menu
+const menuButton = document.getElementById("menuBtn");
+const navigation = document.getElementById("navMenu");
+
+menuButton.addEventListener("click", () => {
+  const isOpen = navigation.classList.toggle("show");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+// Close the mobile menu after choosing a section
+navigation.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("show");
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Contact form demonstration.
+// This does not send email or store messages; connect a backend/service for that.
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = document.getElementById("name").value.trim();
+
+  formMessage.textContent =
+    `Thank you, ${name}! The form works as a front-end demo, but message delivery has not been configured.`;
+
+  contactForm.reset();
+});
+
+// Automatically update the footer year
+document.getElementById("year").textContent = new Date().getFullYear();

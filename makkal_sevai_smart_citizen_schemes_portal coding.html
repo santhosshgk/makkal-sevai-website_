@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Makkal Sevai — Smart Government Schemes Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   DESIGN TOKENS & THEME VARIABLES (LIGHT & DARK)
+   ========================================================= */
+:root {
+  --bg: #ebf7f1;
+  --bg2: #dff1e7;
+  --fg: #122920;
+  --muted: #466155;
+  --pri: #0d6b4e;
+  --pri2: #074734;
+  --pri-light: #d7f2e5;
+  --teal: #0f766e;
+  --acc: #d97706;
+  --acc-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --card: #ffffff;
+  --line: #c7ded2;
+  --bot: #e2f4eb;
+  --usr: #dbeafe;
+  --on: #ffffff;
+  --shadow: 0 6px 20px rgba(7, 71, 52, 0.08);
+  --radius: 16px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1612;
+  --bg2: #12241d;
+  --fg: #e7f3ed;
+  --muted: #9eb7ab;
+  --pri: #2cc594;
+  --pri2: #1ea378;
+  --pri-light: #13362b;
+  --teal: #2dd4bf;
+  --acc: #f59e0b;
+  --acc-soft: #3a2a0b;
+  --danger: #f87171;
+  --danger-soft: #3b1515;
+  --ok: #4ade80;
+  --ok-soft: #10331e;
+  --card: #13221c;
+  --line: #243e34;
+  --bot: #163329;
+  --usr: #1a3049;
+  --on: #05140e;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, system-ui, "Noto Sans", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Nastaliq Urdu", "Noto Sans Bengali", "Noto Sans Gujarati", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 17px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  padding-bottom: 84px;
+}
+
+/* =========================================================
+   STICKY HEADER & NAVIGATION
+   ========================================================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(135deg, #074734, #0d6b4e 60%, #0f766e);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+}
+[data-theme="dark"] header {
+  background: linear-gradient(135deg, #082018, #0f3629 60%, #114236);
+}
+.header-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 10px 14px 6px;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+.logo-badge {
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.top-controls select,
+.top-controls button {
+  min-height: 44px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+#language {
+  background: #fff;
+  color: #074734;
+  border: 2px solid rgba(255,255,255,0.5);
+  cursor: pointer;
+}
+.hdr-btn {
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.32);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hdr-btn:hover { background: rgba(255,255,255,0.28); }
+.hdr-back {
+  background: #fef3c7;
+  color: #78350f;
+  border: 2px solid #f59e0b;
+  font-weight: 800;
+}
+.hdr-back:hover { background: #fde68a; }
+.alert-pill {
+  background: var(--acc);
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+nav {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  margin-top: 8px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav a {
+  color: rgba(255,255,255,0.92);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 13px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+nav a:hover { background: rgba(255,255,255,0.16); }
+nav a.on {
+  background: #fff;
+  color: #074734;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+}
+
+/* =========================================================
+   MAIN LAYOUT & UNIVERSAL ACTION BAR
+   ========================================================= */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 18px 14px 40px;
+}
+.page { display: none; animation: fadeIn 0.25s ease; }
+.page.on { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.75); }
+  70% { box-shadow: 0 0 0 12px rgba(217, 119, 6, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+}
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.action-bar-title {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--pri);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.action-bar-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+h1, h2, h3 { color: var(--pri); line-height: 1.3; }
+h2 { font-size: 24px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+h3 { font-size: 19px; margin-bottom: 8px; }
+p.sub { color: var(--muted); margin-bottom: 14px; font-size: 16px; }
+
+/* =========================================================
+   INPUTS, BUTTONS & CARDS
+   ========================================================= */
+select, input, button, textarea {
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  font-size: 16px;
+  min-height: 48px;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--pri);
+  box-shadow: 0 0 0 3px var(--pri-light);
+}
+button {
+  background: var(--pri);
+  color: var(--on);
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.12s, background 0.2s;
+}
+button:hover { background: var(--pri2); transform: translateY(-1px); }
+button.ghost { background: transparent; color: var(--pri); border: 2px solid var(--pri); }
+button.ghost:hover { background: var(--pri-light); }
+button.back-btn { background: var(--acc-soft); color: #78350f; border: 2px solid var(--acc); font-weight: 800; }
+[data-theme="dark"] button.back-btn { color: #fde68a; }
+button.back-btn:hover { background: #fde68a; color: #78350f; }
+button.accent { background: var(--acc); color: #fff; }
+button.accent:hover { background: #b45309; }
+button.danger { background: var(--danger); color: #fff; }
+button.danger:hover { background: #b91c1c; }
+button.sm { min-height: 42px; padding: 8px 13px; font-size: 14px; border-radius: 10px; }
+.full { width: 100%; margin: 6px 0; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.card, .panel, .chatbox {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.panel { margin-bottom: 18px; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* =========================================================
+   HERO SLIDER, KPI STATS & 10-TILE COMMAND CENTER
+   ========================================================= */
+.slider {
+  position: relative;
+  background: linear-gradient(135deg, var(--pri-light), var(--card) 60%, var(--acc-soft));
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 32px 24px 52px;
+  text-align: center;
+  min-height: 270px;
+  box-shadow: var(--shadow);
+}
+.slider .big { font-size: 52px; margin-bottom: 6px; }
+.slider h1 { font-size: 28px; margin-bottom: 8px; color: var(--pri); }
+.slider p { max-width: 600px; margin: 0 auto 18px; font-size: 16px; }
+.sl-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 24px;
+}
+.dots {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); cursor: pointer; transition: width 0.2s; }
+.dots i.on { width: 28px; border-radius: 8px; background: var(--pri); }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.kpi-card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, border-color 0.2s;
+}
+.kpi-card:hover { transform: translateY(-2px); border-color: var(--pri); }
+.kpi-ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--pri-light);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.kpi-num { font-size: 24px; font-weight: 800; color: var(--pri); line-height: 1.1; }
+.kpi-lbl { font-size: 13px; color: var(--muted); font-weight: 700; }
+
+.alert-strip {
+  margin-top: 16px;
+  background: linear-gradient(135deg, var(--acc-soft), var(--card) 65%);
+  border: 2px solid var(--acc);
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.cmd-tile {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, border-color 0.2s;
+  min-height: 132px;
+}
+[dir="rtl"] .cmd-tile { text-align: right; }
+.cmd-tile:hover { transform: translateY(-3px); border-color: var(--pri); }
+.cmd-tile-top { display: flex; justify-content: space-between; align-items: center; }
+.cmd-ic { font-size: 32px; }
+.cmd-t { font-size: 17px; font-weight: 800; color: var(--pri); }
+.cmd-d { font-size: 14px; color: var(--muted); }
+
+/* =========================================================
+   BADGES, PROGRESS BARS, CHECKLISTS & WIZARD
+   ========================================================= */
+.bar { height: 10px; background: var(--bg2); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--pri), #22c55e); border-radius: 999px; transition: width 0.3s; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--pri-light);
+  color: var(--pri);
+}
+.badge.warn { background: var(--acc-soft); color: #92400e; }
+[data-theme="dark"] .badge.warn { color: #fcd34d; }
+.badge.danger { background: var(--danger-soft); color: var(--danger); }
+.badge.ok { background: var(--ok-soft); color: var(--ok); }
+
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 12px 0; }
+.row label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 52px;
+}
+.row input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; accent-color: var(--pri); cursor: pointer; }
+
+.tap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin: 12px 0; }
+.tap-card {
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--fg);
+  min-height: 92px;
+}
+.tap-card.selected { background: var(--pri-light); border-color: var(--pri); color: var(--pri); box-shadow: 0 0 0 2px var(--pri); }
+.tap-card .ic { font-size: 28px; }
+
+.wizard-dots { display: flex; gap: 8px; margin-bottom: 14px; }
+.wizard-dot { flex: 1; height: 8px; border-radius: 999px; background: var(--line); }
+.wizard-dot.on { background: var(--pri); }
+
+/* =========================================================
+   SMART JOURNEY STEPPER, ALERTS & REJECTOR
+   ========================================================= */
+.journey-card {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 14px;
+  background: var(--bg);
+}
+.stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 14px 0; }
+.step-node {
+  text-align: center;
+  padding: 9px 5px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.step-node.done { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.step-node.current { background: var(--pri); border-color: var(--pri); color: var(--on); }
+.step-node.rejected { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+.next-action-box {
+  background: var(--acc-soft);
+  border-left: 5px solid var(--acc);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-size: 15px;
+}
+[dir="rtl"] .next-action-box { border-left: none; border-right: 5px solid var(--acc); }
+
+.alert-card {
+  background: linear-gradient(135deg, var(--acc-soft), var(--card) 55%);
+  border: 1.5px solid var(--acc);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.tab-btn { background: var(--bg2); color: var(--fg); border: 1.5px solid var(--line); }
+.tab-btn.on { background: var(--pri); color: var(--on); border-color: var(--pri); }
+.risk-box { padding: 16px; border-radius: 14px; background: var(--bg); border: 1.5px solid var(--line); margin-top: 14px; }
+
+/* =========================================================
+   CHAT & ITEMS
+   ========================================================= */
+.chat-log { height: 300px; overflow-y: auto; background: var(--bg); padding: 12px; margin-bottom: 10px; border-radius: 14px; border: 1px solid var(--line); }
+.message { padding: 10px 14px; border-radius: 14px; margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 90%; }
+.bot { background: var(--bot); }
+.user { background: var(--usr); margin-left: auto; }
+.item { padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; margin: 10px 0; background: var(--bg); }
+
+/* =========================================================
+   FLOATING VOICE COMMAND BAR
+   ========================================================= */
+.voice-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: var(--card);
+  border-top: 2px solid var(--pri);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.16);
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+}
+.voice-bar-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.voice-main-btn {
+  background: var(--acc);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  min-height: 44px;
+  font-weight: 800;
+}
+.voice-main-btn.listening { background: var(--danger); animation: pulseRing 1.3s infinite; }
+.voice-chips { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; padding: 2px 0; scrollbar-width: none; }
+.voice-chips::-webkit-scrollbar { display: none; }
+.chip {
+  background: var(--pri-light);
+  color: var(--pri);
+  border: 1px solid var(--pri);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 34px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip:hover { background: var(--pri); color: var(--on); }
+
+#toast {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #074734;
+  color: #fff;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  z-index: 70;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  display: none;
+}
+#toast.on { display: block; animation: fadeIn 0.2s ease; }
+
+dialog {
+  border: none;
+  border-radius: 20px;
+  padding: 22px;
+  max-width: 580px;
+  width: 94%;
+  background: var(--card);
+  color: var(--fg);
+  margin: auto;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.38);
+}
+dialog::backdrop { background: rgba(0,0,0,0.65); }
+dialog ul, dialog ol { margin: 8px 0 12px 22px; }
+
+footer {
+  background: var(--pri2);
+  color: #fff;
+  text-align: center;
+  padding: 18px 16px 26px;
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .slider h1 { font-size: 22px; }
+  .sl-nav { display: none; }
+  .stepper { grid-template-columns: 1fr; }
+  body { padding-bottom: 115px; }
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="top-bar">
+      <div class="brand-group">
+        <button id="headerBackBtn" class="hdr-btn hdr-back" type="button" style="display:none" onclick="goBack()">← <span data-i18n="back"></span></button>
+        <a class="logo" href="#dash" onclick="navigate('dash');return false;">
+          <span>🌿 Makkal Sevai</span>
+          <span class="logo-badge">AI + Voice</span>
+        </a>
+      </div>
+      <div class="top-controls">
+        <select id="language" aria-label="Language">
+          <option value="0">English</option>
+          <option value="1">தமிழ் (Tamil)</option>
+          <option value="2">हिन्दी (Hindi)</option>
+          <option value="3">తెలుగు (Telugu)</option>
+          <option value="4">ಕನ್ನಡ (Kannada)</option>
+          <option value="5">मराठी (Marathi)</option>
+          <option value="6">മലയാളം (Malayalam)</option>
+          <option value="7">اردو (Urdu)</option>
+          <option value="8">বাংলা (Bengali)</option>
+          <option value="9">ગુજરાતી (Gujarati)</option>
+        </select>
+        <button class="hdr-btn" type="button" onclick="navigate('alerts')">🔔 <span class="alert-pill" id="hdrAlertCount">0</span></button>
+        <button id="themeBtn" class="hdr-btn" type="button" aria-label="Toggle Theme">🌙</button>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. UNIFIED COMMON DASHBOARD (DEFAULT LANDING HUB) -->
+  <section class="page" id="dash">
+    <div class="slider" id="slider"></div>
+    <div class="kpi-grid" id="dashKpis"></div>
+    <div id="dashAlertStrip"></div>
+
+    <h2 style="margin-top:22px">⊞ <span data-i18n="cmdCenterH"></span></h2>
+    <p class="sub" data-i18n="cmdCenterSub"></p>
+    <div class="cmd-grid" id="cmdGrid"></div>
+
+    <!-- Preserved Original Dashboard Quick Previews -->
+    <h2 style="margin-top:28px">⭐ <span data-i18n="savedH"></span></h2>
+    <div class="cards" id="dashSavedPreview"></div>
+
+    <h2 style="margin-top:24px">🎯 <span data-i18n="recoH"></span></h2>
+    <div class="cards" id="dashRecoPreview"></div>
+
+    <h2 style="margin-top:24px">🚀 <span data-i18n="appsH"></span></h2>
+    <div class="panel" id="dashAppsPreview"></div>
+  </section>
+
+  <!-- 2. AI SITUATION-BASED SCHEME FINDER (3-STEP WIZARD + VOICE) -->
+  <section class="page" id="finder">
+    <div class="action-bar">
+      <button class="back-btn sm" type="button" onclick="finderBack()">← <span data-i18n="back"></span></button>
+      <div class="action-bar-title">🧭 <span data-i18n="finder"></span></div>
+      <div class="action-bar-btns">
+        <button class="ghost sm" type="button" onclick="navigate('dash')">⊞ <span data-i18n="dash"></span></button>
+        <button class="ghost sm" type="button" onclick="readCurrentPage()">🔊 <span data-i18n="listen"></span></button>
+      </div>
+    </div>
+    <div class="panel" id="finderWizardBox"></div>
+    <div id="finderResultsBox" style="display:none"></div>
+  </section>
+
+  <!-- 3. ALL GOVERNMENT SCHEMES -->
+  <section class="page" id="schemes">
+    <div class="action-bar">
+      <button class="back-btn sm" type="button" onclick="goBack()">← <span data-i18n="back"></span></button>
+      <div class="action-bar-title">📋 <span data-i18n="schemes"></span></div>
+      <div class="action-bar-btns">
+        <button class="ghost sm" type="button" onclick="navigate('dash')">⊞ <span data-i18n="dash"></span></button>
+        <button class="ghost sm" type="button" onclick="readCurrentPage()">🔊 <span data-i18n="listen"></span></button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <input style="flex:1;min-width:220px" id="search" data-i18n-ph="search">
+      <button type="button" class="accent" id="searchMicBtn">🎙 <span data-i18n="speak"></span></button>
+    </div>
+    <div class="voice-chips" id="catChips" style="margin-bottom:14px"></div>
+    <div class="cards" id="schemeCards"></div>
+  </section>
+
+  <!-- 4. DOCUMENT MATCHER -->
+  <section class="page" id="docs">
+    <div class="action-bar">
+      <button class="back-btn sm" type="button" onclick="docsBack()">← <span data-i18n="back"></span></button>
+      <div class="action-bar-title">📄 <span data-i18n="docs"></span></div>
+      <div class="action-bar-btns">
+        <button class="ghost sm" type="button" onclick="navigate('dash')">⊞ <span data-i18n="dash"></span></button>
+        <button class="ghost sm" type="button" onclick="readCurrentPage()">🔊 <span data-i18n="listen"></span></button>
+      </div>
+    </div>
+    <div class="panel" id="docsChecklistPanel">
+      <p data-i18n="matchHelp"></p>
+      <div class="row" id="docOpts"></div>
+      <button id="mBtn" type="button" data-i18n="find"></button>
+    </div>
+    <div class="panel" id="docsResultsPanel" style="display:none">
+      <button class="back-btn sm" type="button" onclick="showDocsChecklist()" style="margin-bottom:12px">← <span data-i18n="backToChecklist"></span></button>
+      <div id="recs"></div>
+    </div>
+  </section>
+
+  <!-- 5. SMART APPLICATION JOURNEY TRACKER -->
+  <section class="page" id="tracker">
+    <div class="action-bar">
+      <button class="back-btn sm" type="button" onclick="goBack()">← <span data-i18n="back"></span></button>
+      <div class="action-bar-title">🚀 <span data-i18n="appsH"></span></div>
+      <div class="action-bar-btns">
+        <button class="ghost sm" type="button" onclick="navigate('dash')">⊞ <span data-i18n="dash"></span></button>
+        <button class="ghost sm" type="button" onclick="readCurrentPage()">🔊 <span data-i18n="listen"></span></button>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="sub" data-i18n="journeySub"></p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+        <input id="appName" list="schemeDatalist" data-i18n-ph="schemeName">
+        <datalist id="schemeDatalist"></datalist>
+        <input id="appNumber" data-i18n-ph="refNo">
+        <select id="appStatus"></select>
+        <button id="appBtn" type="button" data-i18n="saveApp"></button>
+      </div>
+      <div id="trackingList" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- 6. MISSED BENEFIT ALERT SYSTEM -->
+  <section class="page" id="alerts">
+    <div class="action-bar">
+      <button class="back-btn sm" type="button" onclick="goBack()">← <span data-i18n="back"></span></button>
+      <div class="action-bar-title">⏰ <span data-i18n="alertsH"></span></div>
+      <div class="action-bar-btns">
+        <button class="ghost sm" type="button" onclick="navigate('dash')">⊞ <span data-i18n="dash"></span></button>
+        <button class="ghost sm" type="button" onclick="readCurrentPage()">🔊 <span data-i18n="listen"></span></button>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="sub" data-i18n="alertsSub"></p>
+      <div class="cards" id="missedAlertsList"></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <h3 style="margin:0">🔍 <span data-i18n="recentSearches"></span></h3>
+        <button class="ghost sm" type="button" onclick="clearSearchHistory()" data-i18n="clearHistory"></button>
+      </div>
+      <div class="voice-chips" id="searchHistoryChips"></div>
+    </div>
+  </section>
+
+  <!-- 7. APPLICATION REJECTOR & RISK FIXER -->
+  <section class="page" id="rejector">
+    <div class="action-bar">
+      <button class="back-btn sm" type="button" onclick="rejectorBack()">← <span data-i18n="back"></span></button>
+      <div class="action-bar-title">🛡️ <span data-i18n="rejector"></span></div>
+      <div class="action-bar-btns">
+        <button class="ghost sm" type="button" onclick="navigate('dash')">⊞ <span data-i18n="dash"></span></button>
+        <button class="ghost sm" type="button" onclick="readCurrentPage()">🔊 <span data-i18n="listen"></span></button>
+      </div>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab-btn on" id="tabPrecheck" onclick="switchRejectorTab('precheck')">✅ <span data-i18n="preCheckTab"></span></button>
+      <button type="button" class="tab-btn" id="tabFixer" onclick="switchRejectorTab('fixer')">🔧 <span data-i18n="fixerTab"></span></button>
+    </div>
+
+    <!-- Tab A: Pre-Submit Risk Analyzer -->
+    <div class="panel" id="rejPrecheckPanel">
+      <div id="rejPrecheckForm">
+        <label style="font-weight:700;display:block;margin-bottom:6px" data-i18n="selectScheme"></label>
+        <select class="full" id="rejSchemeSelect"></select>
+        <div id="rejAutoDocNotice" style="margin:10px 0"></div>
+        <div class="row" id="rejChecklist"></div>
+        <button type="button" id="calcRiskBtn" data-i18n="checkRiskBtn"></button>
+      </div>
+      <div id="rejPrecheckResult" style="display:none">
+        <button class="back-btn sm" type="button" onclick="resetRejPrecheckView()" style="margin-bottom:12px">← <span data-i18n="backToSelection"></span></button>
+        <div id="riskOutput"></div>
+      </div>
+    </div>
+
+    <!-- Tab B: Rejected Application Fixer -->
+    <div class="panel" id="rejFixerPanel" style="display:none">
+      <div id="rejFixerForm">
+        <div id="fixerAppBanner"></div>
+        <label style="font-weight:700;display:block;margin-bottom:6px" data-i18n="selectRejReason"></label>
+        <select class="full" id="rejReasonSelect"></select>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+          <button type="button" class="accent" id="fixerMicBtn">🎙 <span data-i18n="speakReason"></span></button>
+          <button type="button" id="getFixPlanBtn" data-i18n="getFixBtn"></button>
+        </div>
+      </div>
+      <div id="rejFixerResult" style="display:none">
+        <button class="back-btn sm" type="button" onclick="resetRejFixerView()" style="margin-bottom:12px">← <span data-i18n="backToSelection"></span></button>
+        <div id="fixPlanOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. VOICE & CHAT ASSISTANT -->
+  <section class="page" id="bot">
+    <div class="action-bar">
+      <button class="back-btn sm" type="button" onclick="goBack()">← <span data-i18n="back"></span></button>
+      <div class="action-bar-title">🤖 <span data-i18n="bot"></span></div>
+      <div class="action-bar-btns">
+        <button class="ghost sm" type="button" onclick="navigate('dash')">⊞ <span data-i18n="dash"></span></button>
+        <button class="ghost sm" type="button" onclick="readCurrentPage()">🔊 <span data-i18n="listen"></span></button>
+      </div>
+    </div>
+    <div class="chatbox">
+      <div class="voice-chips" id="chatQuickChips" style="margin-bottom:10px"></div>
+      <div class="chat-log" id="chatLog"></div>
+      <input class="full" id="chatInput" data-i18n-ph="ask">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+        <button id="sendBtn" type="button" data-i18n="send"></button>
+        <button id="micBtn" type="button" class="accent" data-i18n="speak"></button>
+        <button id="listenBtn" type="button" class="ghost" data-i18n="listen"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. MY SAVED & RECOMMENDED SCHEMES -->
+  <section class="page" id="saved">
+    <div class="action-bar">
+      <button class="back-btn sm" type="button" onclick="goBack()">← <span data-i18n="back"></span></button>
+      <div class="action-bar-title">⭐ <span data-i18n="savedH"></span></div>
+      <div class="action-bar-btns">
+        <button class="ghost sm" type="button" onclick="navigate('dash')">⊞ <span data-i18n="dash"></span></button>
+        <button class="ghost sm" type="button" onclick="readCurrentPage()">🔊 <span data-i18n="listen"></span></button>
+      </div>
+    </div>
+    <h3 data-i18n="savedH"></h3>
+    <div class="cards" id="mySchemes"></div>
+    <h3 style="margin-top:24px" data-i18n="recoH"></h3>
+    <div class="cards" id="myReco"></div>
+  </section>
+
+  <!-- 10. HELP, STEPS & e-SEVAI CENTRE -->
+  <section class="page" id="help">
+    <div class="action-bar">
+      <button class="back-btn sm" type="button" onclick="goBack()">← <span data-i18n="back"></span></button>
+      <div class="action-bar-title">📍 <span data-i18n="help"></span></div>
+      <div class="action-bar-btns">
+        <button class="ghost sm" type="button" onclick="navigate('dash')">⊞ <span data-i18n="dash"></span></button>
+        <button class="ghost sm" type="button" onclick="readCurrentPage()">🔊 <span data-i18n="listen"></span></button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="stepsH"></h3>
+      <ol id="helpSteps" style="margin:8px 0 14px 24px"></ol>
+      <a href="https://www.google.com/maps/search/e-Sevai+centre+near+me" target="_blank" rel="noopener"><button class="ghost" type="button" data-i18n="centre"></button></a>
+    </div>
+    <div class="panel">
+      <textarea class="full" id="gText" rows="3" data-i18n-ph="gPh"></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button id="gBtn" type="button" data-i18n="submit"></button>
+        <button id="gMicBtn" type="button" class="accent">🎙 <span data-i18n="speak"></span></button>
+      </div>
+      <div id="gList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 11. ABOUT MAKKAL SEVAI -->
+  <section class="page" id="about">
+    <div class="action-bar">
+      <button class="back-btn sm" type="button" onclick="goBack()">← <span data-i18n="back"></span></button>
+      <div class="action-bar-title">ℹ️ <span data-i18n="about"></span></div>
+      <div class="action-bar-btns">
+        <button class="ghost sm" type="button" onclick="navigate('dash')">⊞ <span data-i18n="dash"></span></button>
+        <button class="ghost sm" type="button" onclick="readCurrentPage()">🔊 <span data-i18n="listen"></span></button>
+      </div>
+    </div>
+    <div class="panel">
+      <p data-i18n="aboutT"></p>
+    </div>
+  </section>
+</main>
+
+<!-- PERSISTENT FLOATING BOTTOM VOICE COMMAND BAR -->
+<div class="voice-bar">
+  <div class="voice-bar-inner">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <button id="voiceMainBtn" class="voice-main-btn" type="button" onclick="startGlobalVoice()">🎙 <span data-i18n="voiceControl"></span></button>
+      <button id="readFab" class="sm" type="button" onclick="toggleReadAloud()">🔊 <span data-i18n="readPage"></span></button>
+      <span id="voiceStatusPill" class="badge" style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+    </div>
+    <div class="voice-chips" id="voiceChips"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<footer>© 2026 Makkal Sevai · SDG 16 – Peace, Justice and Strong Institutions</footer>
+<dialog id="dlg"></dialog>
+
+<script>
+/* =========================================================
+   CORE HELPERS & SAFE LOCALSTORAGE
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const el = (t, x, c) => {
+  const e = document.createElement(t);
+  if (x != null) e.textContent = x;
+  if (c) e.className = c;
+  return e;
+};
+const store = {
+  get(k, d) {
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }
+    catch (e) { return d; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+};
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("on"), 3000);
+}
+
+/* =========================================================
+   10-LANGUAGE MULTILINGUAL DICTIONARY
+   0:en, 1:ta, 2:hi, 3:te, 4:kn, 5:mr, 6:ml, 7:ur, 8:bn, 9:gu
+   ========================================================= */
+const LANG_CODES = ["en","ta","hi","te","kn","mr","ml","ur","bn","gu"];
+const VL = ["en-IN","ta-IN","hi-IN","te-IN","kn-IN","mr-IN","ml-IN","ur-IN","bn-IN","gu-IN"];
+let li = 0, slide = 0, lastAnswer = "", timer = null, isSpeaking = false;
+let activeRejectorApp = null;
+
+/* Navigation History Stack for Universal ← Back */
+const PAGES = ["dash","finder","schemes","docs","tracker","alerts","rejector","bot","saved","help","about"];
+const PAGE_ICONS = {dash:"⊞",finder:"🧭",schemes:"📋",docs:"📄",tracker:"🚀",alerts:"⏰",rejector:"🛡️",bot:"🤖",saved:"⭐",help:"📍",about:"ℹ️"};
+let navStack = [];
+let currentPage = "dash";
+
+const UI = {
+  back:["Back","பின்செல்","पीछे","వెనక్కి","ಹಿಂದೆ","मागे","പിന്നോട്ട്","واپس","পেছনে","પાછળ"],
+  next:["Next →","அடுத்து →","आगे →","తదుపరి →","ಮುಂದೆ →","पुढे →","അടുത്തത് →","اگلا →","পরবর্তী →","આગળ →"],
+  backToChecklist:["Back to Documents Checklist","ஆவணப் பட்டியலுக்குத் திரும்பு","दस्तावेज़ सूची पर वापस","పత్రాల జాబితాకు వెనక్కి","ದಾಖಲೆ ಪಟ್ಟಿಗೆ ಹಿಂದೆ","कागदपत्र यादीवर परत","രേഖകളുടെ പട്ടികയിലേക്ക്","دستاویزات کی فہرست پر واپس","নথির তালিকায় ফিরে যান","દસ્તાવેજોની યાદી પર પાછા"],
+  backToSelection:["Back to Selection","தேர்வுக்குத் திரும்பு","चयन पर वापस","ఎంపికకు వెనక్కి","ಆಯ್ಕೆಗೆ ಹಿಂದೆ","निवडीवर परत","തിരഞ്ഞെടുപ്പിലേക്ക്","انتخاب پر واپس","নির্বাচনে ফিরে যান","પસંદગી પર પાછા"],
+  backToQuestions:["Back to Questions","கேள்விகளுக்குத் திரும்பு","प्रश्नों पर वापस","ప్రశ్నలకు వెనక్కి","ಪ್ರಶ್ನೆಗಳಿಗೆ ಹಿಂದೆ","प्रश्नांवर परत","ചോദ്യങ്ങളിലേക്ക്","سوالات پر واپس","প্রশ্নে ফিরে যান","પ્રશ્નો પર પાછા"],
+
+  dash:["Dashboard","டாஷ்போர்டு","डैशबोर्ड","డాష్‌బోర్డ్","ಡ್ಯಾಶ್‌ಬೋರ್ಡ್","डॅशबोर्ड","ഡാഷ്ബോർഡ്","ڈیش بورڈ","ড্যাশবোর্ড","ડેશબોર્ડ"],
+  finder:["AI Scheme Finder","AI திட்டத் தேடல்","AI योजना खोजक","AI పథకం ఫైండర్","AI ಯೋಜನೆ ಹುಡುಕಿ","AI योजना शोधक","AI പദ്ധതി കണ്ടെത്തൽ","AI اسکیم فائنڈر","AI প্রকল্প খুঁজুন","AI યોજના શોધક"],
+  schemes:["Schemes","திட்டங்கள்","योजनाएं","పథకాలు","ಯೋಜನೆಗಳು","योजना","പദ്ധതികൾ","اسکیمیں","প্রকল্প","યોજનાઓ"],
+  docs:["Documents","ஆவணங்கள்","दस्तावेज़","పత్రాలు","ದಾಖಲೆಗಳು","कागदपत्रे","രേഖകൾ","دستاویزات","নথিপত্র","દસ્તાવેજો"],
+  tracker:["Tracker","கண்காணிப்பு","ट्रैकर","ట్రాకర్","ಟ್ರ್ಯಾಕರ್","ट्रॅकर","ട്രാക്കർ","ٹریکنگ","ট্র্যাকার","ટ્રૅકર"],
+  alerts:["Alerts","எச்சரிக்கைகள்","अलर्ट","హెచ్చరికలు","ಎಚ್ಚರಿಕೆಗಳು","अलर्ट","അലേർട്ടുകൾ","الرٹس","সতর্কতা","ચેતવણીઓ"],
+  rejector:["Rejector","நிராகரிப்பு தடுப்பு","अस्वीकृति रक्षक","తిరస్కరణ రక్షకుడు","ತಿರಸ್ಕಾರ ರಕ್ಷಕ","नकार रक्षक","നിരസിക്കൽ രക്ഷകൻ","ریجیکشن گارڈ","প্রত্যাখ্যান রক্ষক","નકાર રક્ષક"],
+  bot:["Assistant","உதவியாளர்","सहायक","సహాయకుడు","ಸಹಾಯಕ","सहाय्यक","സഹായി","اسسٹنٹ","সহায়ক","સહાયક"],
+  saved:["Saved","சேமித்தவை","सहेजे गए","సేవ్ చేసినవి","ಉಳಿಸಿದವು","जतन केलेले","സേവ് ചെയ്തവ","محفوظ","সংরক্ষিত","સાચવેલ"],
+  help:["Help","உதவி","सहायता","సహాయం","ಸಹಾಯ","मदत","സഹായം","مدد","সাহায্য","મદદ"],
+  about:["About","பற்றி","हमारे बारे में","మా గురించి","ನಮ್ಮ ಬಗ್ಗೆ","आमच्याबद्दल","ഞങ്ങളെക്കുറിച്ച്","ہمارے بارے میں","সম্পর্কে","અમારા વિશે"],
+
+  cmdCenterH:["All Features Command Center","அனைத்து சேவைகள் மையம்","सभी सेवाओं का केंद्र","అన్ని సేవల కేంద్రం","ಎಲ್ಲಾ ಸೇವೆಗಳ ಕೇಂದ್ರ","सर्व सेवांचे केंद्र","എല്ലാ സേവന കേന്ദ്രം","تمام خدمات کا مرکز","সমস্ত পরিষেবা কেন্দ্র","તમામ સેવાઓનું કેન્દ્ર"],
+  cmdCenterSub:["Tap any card below to open a feature. Every screen has a ← Back button to return here.","கீழே உள்ள எந்த அட்டையையும் தட்டி சேவையைத் திறக்கவும்.","किसी भी कार्ड पर टैप करें। हर स्क्रीन पर ← पीछे बटन है।","ఏదైనా కార్డుపై నొక్కండి. ప్రతి స్క్రీన్‌లో ← వెనక్కి బటన్ ఉంటుంది.","ಯಾವುದೇ ಕಾರ್ಡ್ ಒತ್ತಿರಿ. ಪ್ರತಿ ಪರದೆಯಲ್ಲಿ ← ಹಿಂದೆ ಬಟನ್ ಇದೆ.","कोणत्याही कार्डवर टॅप करा. प्रत्येक स्क्रीनवर ← मागे बटण आहे.","ഏതെങ്കിലും കാർഡിൽ ടാപ്പ് ചെയ്യുക. എല്ലാ സ്ക്രീനിലും ← പിന്നോട്ട് ബട്ടൺ ഉണ്ട്.","نیچے کسی بھی کارڈ پر ٹیپ کریں۔ ہر اسکرین پر ← واپس بٹن ہے۔","যেকোনো কার্ডে ট্যাপ করুন। প্রতিটি স্ক্রিনে ← পেছনে বোতাম আছে।","કોઈપણ કાર્ડ પર ટૅપ કરો. દરેક સ્ક્રીન પર ← પાછળ બટન છે."],
+
+  s1t:["Government Services Made Simple","அரசு சேவைகள் இனி எளிதாக","सरकारी सेवाएं अब आसान","ప్రభుత్వ సేవలు ఇక సుಲభం","ಸರ್ಕಾರಿ ಸೇವೆಗಳು ಈಗ ಸುಲಭ","सरकारी सेवा आता सोप्या","സർക്കാർ സേവനങ്ങൾ ഇനി എളുപ്പം","سرکاری خدمات اب آسان","সরকারি পরিষেবা এখন সহজ","સરકારી સેવાઓ હવે સરળ"],
+  s1d:["Find schemes in 10 Indian languages and learn how to apply.","10 இந்திய மொழிகளில் திட்டங்களைக் கண்டு விண்ணப்பிக்கும் முறையை அறியுங்கள்.","10 भारतीय भाषाओं में योजनाएं खोजें और आवेदन करना सीखें।","10 భారతీయ భాషల్లో పథకాలను కనుగొని దరఖాస్తు చేయడం తెలుసుకోండి.","10 ಭಾರತೀಯ ಭಾಷೆಗಳಲ್ಲಿ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.","10 भारतीय भाषांमध्ये योजना शोधा आणि अर्ज करा.","10 ഇന്ത്യൻ ഭാഷകളിൽ പദ്ധതികൾ കണ്ടെത്തി അപേക്ഷിക്കൂ.","10 ہندوستانی زبانوں میں اسکیمیں تلاش کریں۔","১০টি ভারতীয় ভাষায় প্রকল্প খুঁজুন।","10 ભારતીય ભાષાઓમાં યોજનાઓ શોધો."],
+  s2d:["Pick the papers you have. We show matching schemes.","உங்களிடம் உள்ள ஆவணங்களைத் தேர்ந்தெடுங்கள்; பொருத்தமான திட்டங்களைக் காட்டுவோம்.","अपने दस्तावेज़ चुनें; हम मेल खाती योजनाएं दिखाएंगे।","మీ వద్ద ఉన్న పత్రాలను ఎంచుకోండి; సరిపోయే పథకాలు చూపిస్తాం.","ನಿಮ್ಮ ಬಳಿ ಇರುವ ದಾಖಲೆಗಳನ್ನು ಆರಿಸಿ; ಹೊಂದುವ ಯೋಜನೆಗಳನ್ನು ತೋರಿಸುತ್ತೇವೆ.","तुमच्याकडील कागदपत्रे निवडा; जुळणाऱ्या योजना दाखवू.","നിങ്ങളുടെ കയ്യിലെ രേഖകൾ തിരഞ്ഞെടുക്കൂ.","اپنے کاغذات منتخب کریں، ہم موزوں اسکیمیں دکھائیں گے۔","আপনার কাছে থাকা নথি বাছুন; উপযুক্ত প্রকল্প দেখাবো।","તમારી પાસેના દસ્તાવેજો પસંદ કરો; યોગ્ય યોજનાઓ બતાવીશું."],
+  s3d:["Ask by typing or speaking in your own language.","உங்கள் மொழியில் பேசியோ தட்டச்சு செய்தோ கேளுங்கள்.","अपनी भाषा में बोलकर या टाइप करके पूछें।","మీ భాషలో మాట్లాడి లేదా టైప్ చేసి అడగండి.","ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಕೇಳಿ.","तुमच्या भाषेत बोलून किंवा टाइप करून विचारा.","നിങ്ങളുടെ ഭാഷയിൽ സംസാരിച്ചോ ടൈപ്പ് ചെയ്തോ ചോദിക്കൂ.","اپنی زبان میں بول کر یا ٹائپ کر کے پوچھیں۔","আপনার ভাষায় বলে বা টাইপ করে জিজ্ঞাসা করুন।","તમારી ભાષામાં બોલીને અથવા ટાઇપ કરીને પૂછો."],
+  s4d:["Track 5-stage application journey, deadline alerts, and prevent rejection.","5-கட்ட விண்ணப்பப் பயணம், கடைசி தேதி எச்சரிக்கை மற்றும் நிராகரிப்பு தடுப்பு.","5-चरण आवेदन यात्रा, अंतिम तिथि अलर्ट और अस्वीकृति रोकथाम।","5-దశల దరఖాస్తు ప్రయాణం, గడువు హెచ్చరికలు మరియు తిరస్కరణ నివారణ.","5-ಹಂತದ ಅರ್ಜಿ ಪ್ರಯಾಣ, ಗಡುವು ಎಚ್ಚರಿಕೆ ಮತ್ತು ತಿರಸ್ಕಾರ ತಡೆ.","5-टप्प्यांचा अर्ज प्रवास, अंतिम मुदत अलर्ट आणि नकार टाळणे.","5-ഘട്ട അപേക്ഷാ യാത്ര, അവസാന തീയതി അലേർട്ട്.","5 مراحل کا سفر، آخری تاریخ کے الرٹ اور رد ہونے سے بچاؤ۔","৫-ধাপের আবেদন যাত্রা, শেষ তারিখের সতর্কতা ও বাতিল রোধ।","5-તબક્કાની અરજી સફર, છેલ્લી તારીખની ચેતવણી અને નકાર અટકાવ."],
+  go:["Open","திற","खोलें","తెరవండి","ತೆರೆಯಿರಿ","उघडा","തുറക്കൂ","کھولیں","খুলুন","ખોલો"],
+
+  voiceControl:["Voice Control","குரல் கட்டுப்பாடு","वॉइस कंट्रोल","వాయిస్ కంట్రోల్","ಧ್ವನಿ ನಿಯಂತ್ರಣ","व्हॉइस कंट्रोल","വോയിസ് കൺട്രോൾ","وائس کنٹرول","ভয়েস কন্ট্রোল","વોઇસ કંટ્રોલ"],
+  voiceReady:["Say a command or tap a chip","கட்டளை பேசு அல்லது தட்டு","कमांड बोलें या टैप करें","కమాండ్ చెప్పండి","ಆದೇಶ ಮಾತನಾಡಿ","आदेश बोला","കമാൻഡ് പറയുക","کمانڈ بولیں","কমান্ড বলুন","કમાન્ડ બોલો"],
+  readPage:["Read aloud","படி","पढ़ें","చదవండి","ಓದಿ","वाचा","വായിക്കൂ","پڑھ کر سنائیں","পড়ে শোনান","વાંચો"],
+  stopRead:["Stop","நிறுத்து","रोकें","ఆపు","ನಿಲ್ಲಿಸಿ","थांबा","നിർത്തുക","رکیں","থামান","રોકો"],
+
+  search:["Search schemes...","திட்டங்களைத் தேடுங்கள்...","योजनाएं खोजें...","పథకాలు వెతకండి...","ಯೋಜನೆ ಹುಡುಕಿ...","योजना शोधा...","പദ്ധതി തിരയുക...","اسکیمیں تلاش کریں...","প্রকল্প খুঁজুন...","યોજનાઓ શોધો..."],
+  view:["View steps","படிகளைக் காண்","चरण देखें","దశలు చూడండి","ಹಂತಗಳನ್ನು ನೋಡಿ","पायऱ्या पहा","ഘട്ടങ്ങൾ കാണുക","مراحل دیکھیں","ধাপ দেখুন","પગલાં જુઓ"],
+  save:["Save","சேமி","सहेजें","సేవ్","ಉಳಿಸಿ","जतन करा","സേവ്","محفوظ کریں","সংরক্ষণ","સાચવો"],
+  savedBadge:["Saved ✓","சேமிக்கப்பட்டது ✓","सहेजा ✓","సేవ్ అయింది ✓","ಉಳಿಸಲಾಗಿದೆ ✓","जतन केले ✓","സേവ് ചെയ്തു ✓","محفوظ ✓","সংরক্ষিত ✓","સાચવેલ ✓"],
+  remove:["Remove","நீக்கு","हटाएं","తొలగించు","ತೆಗೆಯಿರಿ","काढा","നീക്കുക","ہٹائیں","মুছুন","દૂર કરો"],
+  open:["Official portal","அதிகாரப்பூர்வ தளம்","आधिकारिक पोर्टल","అధికారిక పోర్టల్","ಅಧಿಕೃತ ಪೋರ್ಟಲ್","अधिकृत पोर्टल","ഔദ്യോഗിക പോർട്ടൽ","آفیشل پورٹل","অফিসিয়াল পোর্টাল","સત્તાવાર પોર્ટલ"],
+  reqdocs:["Required documents","தேவையான ஆவணங்கள்","आवश्यक दस्तावेज़","అవసరమైన పత్రాలు","ಬೇಕಾದ ದಾಖಲೆಗಳು","आवश्यक कागदपत्रे","ആവശ്യമായ രേഖകൾ","ضروری دستاویزات","প্রয়োজনীয় নথি","જરૂરી દસ્તાવેજો"],
+  stepsH:["Steps","படிகள்","चरण","దశలు","ಹಂತಗಳು","पायऱ्या","ഘട്ടങ്ങൾ","مراحل","ধাপসমূহ","પગલાં"],
+  steps:[
+    "Check eligibility|Prepare documents|Visit the official portal or e-Sevai centre|Submit the application|Save the reference number and track it",
+    "தகுதியைச் சரிபார்|ஆவணங்களைத் தயாரி|அதிகாரப்பூர்வ தளம் அல்லது இ-சேவை மையம் செல்|விண்ணப்பத்தைச் சமர்ப்பி|குறிப்பு எண்ணைச் சேமித்துக் கண்காணி",
+    "पात्रता जांचें|दस्तावेज़ तैयार करें|आधिकारिक पोर्टल या ई-सेवा केंद्र जाएं|आवेदन जमा करें|संदर्भ संख्या सहेजकर ट्रैक करें",
+    "అర్హత చూడండి|పత్రాలు సిద్ధం చేయండి|అధికారిక పోర్టల్ లేదా ఈ-సేవ కేంద్రానికి వెళ్లండి|దరఖాస్తు సమర్పించండి|రిఫరెన్స్ నంబర్ సేవ్ చేసి ట్రాక్ చేయండి",
+    "ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ|ದಾಖಲೆ ಸಿದ್ಧಪಡಿಸಿ|ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಅಥವಾ ಇ-ಸೇವಾ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ|ಅರ್ಜಿ ಸಲ್ಲಿಸಿ|ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ ಉಳಿಸಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
+    "पात्रता तपासा|कागदपत्रे तयार करा|अधिकृत पोर्टल किंवा सेवा केंद्रावर जा|अर्ज सादर करा|संदर्भ क्रमांक जतन करून ट्रॅक करा",
+    "യോഗ്യത പരിശോധിക്കുക|രേഖകൾ തയ്യാറാക്കുക|ഔദ്യോഗിക പോർട്ടലിലോ ഇ-സേവ കേന്ദ്രത്തിലോ പോകുക|അപേക്ഷ സമർപ്പിക്കുക|റഫറൻസ് നമ്പർ സേവ് ചെയ്ത് ട്രാക്ക് ചെയ്യുക",
+    "اہلیت چیک کریں|دستاویزات تیار کریں|آفیشل پورٹل یا ای سیوا سینٹر جائیں|درخواست جمع کرائیں|ریفرنس نمبر محفوظ کریں اور ٹریک کریں",
+    "যোগ্যতা যাচাই করুন|নথি প্রস্তুত করুন|অফিসিয়াল পোর্টাল বা ই-সেবা কেন্দ্রে যান|আবেদন জমা দিন|রেফারেন্স নম্বর সেভ করে ট্র্যাক করুন",
+    "પાત્રતા તપાસો|દસ્તાવેજો તૈયાર કરો|સત્તાવાર પોર્ટલ અથવા ઈ-સેવા કેન્દ્ર પર જાઓ|અરજી સબમિટ કરો|રેફરન્સ નંબર સાચવીને ટ્રૅક કરો"
+  ],
+  matchHelp:["Tick the documents you have:","உங்களிடம் உள்ள ஆவணங்களைத் தேர்ந்தெடுக்கவும்:","जो दस्तावेज़ आपके पास हैं चुनें:","మీ వద్ద ఉన్న పత్రాలను ఎంచుకోండి:","ನಿಮ್ಮ ಬಳಿ ಇರುವ ದಾಖಲೆಗಳನ್ನು ಆರಿಸಿ:","तुमच्याकडील कागदपत्रे निवडा:","നിങ്ങളുടെ കയ്യിലെ രേഖകൾ തിരഞ്ഞെടുക്കുക:","اپنے پاس موجود دستاویزات پر نشان لگائیں:","আপনার কাছে যে নথি আছে তা নির্বাচন করুন:","તમારી પાસે જે દસ્તાવેજો છે તે પસંદ કરો:"],
+  find:["Find schemes","திட்டங்களைக் காண்","योजनाएं खोजें","పథకాలు చూడండి","ಯೋಜನೆ ಹುಡುಕಿ","योजना शोधा","പദ്ധതികൾ കാണുക","اسکیمیں تلاش کریں","প্রকল্প খুঁজুন","યોજનાઓ શોધો"],
+  ready:["ready","தயார்","तैयार","సిద్ధం","ಸಿದ್ಧ","तयार","തയ്യാർ","تیار","প্রস্তুত","તૈયાર"],
+  need:["Missing","இன்னும் தேவை","अभी चाहिए","ఇంకా కావాలి","ಇನ್ನೂ ಬೇಕು","अजून हवे","ഇനിയും വേണം","کمی","বাকি আছে","બાકી છે"],
+  pick:["Please tick some documents.","ஆவணங்களைத் தேர்ந்தெடுக்கவும்.","कृपया दस्तावेज़ चुनें।","దయచేసి పత్రాలు ఎంచుకోండి.","ದಯವಿಟ್ಟು ದಾಖಲೆ ಆರಿಸಿ.","कृपया कागदपत्रे निवडा.","രേഖകൾ തിരഞ്ഞെടുക്കുക.","براہ کرم کچھ دستاویزات منتخب کریں۔","অনুগ্রহ করে কিছু নথি নির্বাচন করুন।","કૃપા કરીને કેટલાક દસ્તાવેજો પસંદ કરો."],
+
+  ask:["Ask your question...","உங்கள் கேள்வியைக் கேளுங்கள்...","अपना प्रश्न पूछें...","మీ ప్రశ్న అడగండి...","ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಕೇಳಿ...","तुमचा प्रश्न विचारा...","ചോദ്യം ചോദിക്കൂ...","اپنا سوال پوچھیں...","আপনার প্রশ্ন জিজ্ঞাসা করুন...","તમારો પ્રશ્ન પૂછો..."],
+  send:["Send","அனுப்பு","भेजें","పంపు","ಕಳುಹಿಸಿ","पाठवा","അയയ്ക്കുക","بھیجیں","পাঠান","મોકલો"],
+  speak:["Speak","பேசு","बोलें","మాట్లాడు","ಮಾತನಾಡಿ","बोला","സംസാരിക്കൂ","بولیں","বলুন","બોલો"],
+  listen:["Listen","கேள்","सुनें","వినండి","ಕೇಳಿ","ऐका","കേൾക്കൂ","سنیں","শুনুন","સાંભળો"],
+  welcome:["Hello! Ask me about eligibility, documents, how to apply, or tracking.","வணக்கம்! தகுதி, ஆவணங்கள், விண்ணப்பம், நிலை பற்றிக் கேளுங்கள்.","नमस्ते! पात्रता, दस्तावेज़, आवेदन या स्थिति के बारे में पूछें।","నమస్కారం! అర్హత, పత్రాలు, దరఖాస్తు, స్థితి గురించి అడగండి.","ನಮಸ್ಕಾರ! ಅರ್ಹತೆ, ದಾಖಲೆ, ಅರ್ಜಿ, ಸ್ಥಿತಿ ಬಗ್ಗೆ ಕೇಳಿ.","नमस्कार! पात्रता, कागदपत्रे, अर्ज, स्थिती याबद्दल विचारा.","നമസ്കാരം! യോഗ്യത, രേഖകൾ, അപേക്ഷ, നില എന്നിവ ചോദിക്കൂ.","سلام! اہلیت، دستاویزات، درخواست یا ٹریکنگ کے بارے میں پوچھیں۔","নমস্কার! যোগ্যতা, নথি, আবেদন বা ট্র্যাকিং সম্পর্কে জিজ্ঞাসা করুন।","નમસ્તે! પાત્રતા, દસ્તાવેજો, અરજી અથવા ટ્રૅકિંગ વિશે પૂછો."],
+  aElig:["Eligibility depends on age, income, residence, and category. Try our AI Scheme Finder for your family!","தகுதி வயது, வருமானம், இருப்பிடம் பொறுத்தது. AI திட்டத் தேடலைப் பயன்படுத்துங்கள்!","पात्रता आयु, आय और निवास पर निर्भर है। हमारे AI खोजक का उपयोग करें!","అర్హత వయస్సు, ఆదాయం, నివాసంపై ఆధారపడి ఉంటుంది. AI ఫైండర్ వాడండి!","ಅರ್ಹತೆ ವಯಸ್ಸು, ಆದಾಯ, ವಾಸದ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿದೆ. AI ಫೈಂಡರ್ ಬಳಸಿ!","पात्रता वय, उत्पन्न, रहिवासावर ठरते. AI शोधक वापरा!","യോഗ്യത പ്രായം, വരുമാനം എന്നിവയെ ആശ്രയിച്ചിരിക്കും. AI ഫൈൻഡർ ഉപയോഗിക്കൂ!","اہلیت عمر، آمدنی اور رہائش پر منحصر ہے۔ AI فائنڈر استعمال کریں!","যোগ্যতা বয়স, আয় ও বাসস্থানের উপর নির্ভর করে। AI ফাইন্ডার ব্যবহার করুন!","પાત્રતા ઉંમર, આવક અને રહેઠાણ પર આધારિત છે. AI ફાઇન્ડર વાપરો!"],
+  aStatus:["Track your 5-stage journey in the Tracker and verify official status on the government portal.","டிராக்கரில் 5-கட்ட பயணத்தைக் கண்காணித்து அதிகாரப்பூர்வ தளத்தில் நிலையைப் பாருங்கள்.","ट्रैकर में 5-चरण यात्रा ट्रैक करें और आधिकारिक पोर्टल पर स्थिति देखें।","ట్రాకర్‌లో 5-దశల ప్రయాణం ట్రాక్ చేసి అధికారిక పోర్టల్‌లో స్థితి చూడండి.","ಟ್ರ್ಯಾಕರ್‌ನಲ್ಲಿ 5-ಹಂತದ ಪ್ರಯಾಣ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.","ट्रॅकरमध्ये 5-टप्प्यांचा प्रवास ट्रॅक करा.","ട്രാക്കറിൽ 5-ഘട്ട യാത്ര ട്രാക്ക് ചെയ്യുക.","ٹریکنگ میں 5 مراحل ٹریک کریں اور آفیشل پورٹل پر چیک کریں۔","ট্র্যাকারে ৫-ধাপের যাত্রা ট্র্যাক করুন।","ટ્રૅકરમાં 5-તબક્કાની સફર ટ્રૅક કરો."],
+
+  /* 5-Stage Journey & Next Actions */
+  journeyStages:[
+    "Eligibility Checked|Documents Prepared|Application Submitted|Verification Pending|Decision: Approved|Decision: More Info Needed|Decision: Rejected",
+    "தகுதி சரிபார்க்கப்பட்டது|ஆவணங்கள் தயார்|விண்ணப்பம் சமர்ப்பிக்கப்பட்டது|சரிபார்ப்பு நிலுவையில்|முடிவு: அங்கீகரிக்கப்பட்டது|முடிவு: கூடுதல் தகவல் தேவை|முடிவு: நிராகரிக்கப்பட்டது",
+    "पात्रता जांची गई|दस्तावेज़ तैयार|आवेदन जमा|सत्यापन लंबित|निर्णय: स्वीकृत|निर्णय: अधिक जानकारी चाहिए|निर्णय: अस्वीकृत",
+    "అర్హత తనిఖీ అయింది|పత్రాలు సిద్ధం|దరఖాస్తు సమర్పించబడింది|ధృవీకరణ పెండింగ్|నిర్ణయం: ఆమోదించబడింది|నిర్ణయం: మరింత సమాచారం కావాలి|నిర్ణయం: తిరస్కరించబడింది",
+    "ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ|ದಾಖಲೆಗಳು ಸಿದ್ಧ|ಅರ್ಜಿ ಸಲ್ಲಿಸಲಾಗಿದೆ|ಪರಿಶೀಲನೆ ಬಾಕಿ|ನಿರ್ಧಾರ: ಅನುಮೋದಿತ|ನಿರ್ಧಾರ: ಹೆಚ್ಚಿನ ಮಾಹಿತಿ ಬೇಕು|ನಿರ್ಧಾರ: ತಿರಸ್ಕೃತ",
+    "पात्रता तपासली|कागदपत्रे तयार|अर्ज सादर|पडताळणी प्रलंबित|निर्णय: मंजूर|निर्णय: अधिक माहिती हवी|निर्णय: नाकारले",
+    "യോഗ്യത പരിശോധിച്ചു|രേഖകൾ തയ്യാർ|അപേക്ഷ സമർപ്പിച്ചു|പരിശോധന ബാക്കി|തീരുമാനം: അംഗീകരിച്ചു|തീരുമാനം: കൂടുതൽ വിവരം വേണം|തീരുമാനം: നിരസിച്ചു",
+    "اہلیت چیک ہو گئی|دستاویزات تیار|درخواست جمع ہو گئی|تصدیق زیر التواء|فیصلہ: منظور|فیصلہ: مزید معلومات درکار|فیصلہ: مسترد",
+    "যোগ্যতা যাচাই হয়েছে|নথি প্রস্তুত|আবেদন জমা|যাচাইকরণ বাকি|সিদ্ধান্ত: অনুমোদিত|সিদ্ধান্ত: আরও তথ্য প্রয়োজন|সিদ্ধান্ত: প্রত্যাখ্যাত",
+    "પાત્રતા તપાસાઈ|દસ્તાવેજો તૈયાર|અરજી સબમિટ|ચકાસણી બાકી|નિર્ણય: મંજૂર|નિર્ણય: વધુ માહિતી જરૂરી|નિર્ણય: નકારી"
+  ],
+  nextActions:[
+    "Verify income, age & community criteria and gather required certificates. (Est: 2–3 days)|Check missing papers in Document Matcher or visit your nearest e-Sevai centre. (Est: 1–2 days)|Keep acknowledgement slip safe & monitor SMS on your Aadhaar-linked mobile. (Est: 7–14 days)|Ensure Aadhaar-Bank DBT seeding is active and respond to officer verification calls. (Est: 10–15 days)|Congratulations! Check your Aadhaar-linked bank passbook for benefit credit.|Upload the requested extra document at the e-Sevai centre within 7 days.|Application rejected. Tap 'Fix Rejected App' below to recover & re-apply.",
+    "வருமானம், வயது மற்றும் வகுப்பு தகுதியைச் சரிபார்த்து சான்றிதழ்களைத் தயாரிக்கவும். (2–3 நாட்கள்)|இ-சேவை மையத்தில் விடுபட்ட ஆவணங்களைத் தயாரிக்கவும். (1–2 நாட்கள்)|ரசீதைப் பாதுகாத்து ஆதார் மொபைல் SMS-ஐக் கவனிக்கவும். (7–14 நாட்கள்)|வங்கி-ஆதார் DBT இணைப்பைச் சரிபார்த்து அலுவலர் அழைப்புக்குப் பதிலளிக்கவும். (10–15 நாட்கள்)|வாழ்த்துகள்! வங்கிக் கணக்கில் பணம் வரவு வைக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.|கேட்கப்பட்ட கூடுதல் ஆவணத்தை 7 நாட்களுக்குள் இ-சேவை மையத்தில் பதிவேற்றவும்.|விண்ணப்பம் நிராகரிக்கப்பட்டது. கீழே உள்ள தீர்வைத் திறந்து மீண்டும் விண்ணப்பிக்கவும்.",
+    "आय, आयु और वर्ग की पात्रता जांचें व प्रमाणपत्र इकट्ठा करें। (2–3 दिन)|ई-सेवा केंद्र पर अधूरे दस्तावेज़ तैयार करें। (1–2 दिन)|रसीद संभालें और आधार मोबाइल पर SMS देखें। (7–14 दिन)|बैंक-आधार DBT सीडिंग जांचें और सत्यापन कॉल का उत्तर दें। (10–15 दिन)|बधाई हो! बैंक पासबुक में राशि की जांच करें।|7 दिनों के भीतर ई-सेवा केंद्र पर अतिरिक्त दस्तावेज़ अपलोड करें।|आवेदन अस्वीकृत हुआ। नीचे सुधार योजना खोलकर पुनः आवेदन करें।",
+    "ఆదాయం, వయస్సు అర్హత చూసి పత్రాలు సిద్ధం చేయండి. (2–3 రోజులు)|ఈ-సేవ కేంద్రంలో మిగిలిన పత్రాలు సిద్ధం చేయండి. (1–2 రోజులు)|రసీదు సేవ్ చేసి SMS గమనించండి. (7–14 రోజులు)|బ్యాంక్-ఆధార్ DBT తనిఖీ చేసి అధికారి కాల్‌కు స్పందించండి. (10–15 రోజులు)|అభినందనలు! బ్యాంక్ పాస్‌బుక్‌లో డబ్బు జమ అయిందో చూడండి.|7 రోజుల్లో అదనపు పత్రం అప్‌లోడ్ చేయండి.|తిరస్కరించబడింది. క్రింది పరిష్కారం తెరిచి మళ్ళీ దరఖాస్తు చేయండి.",
+    "ಆದಾಯ, ವಯಸ್ಸು ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ ದಾಖಲೆ ಸಂಗ್ರಹಿಸಿ. (2–3 ದಿನ)|ಇ-ಸೇವಾ ಕೇಂದ್ರದಲ್ಲಿ ಬಾಕಿ ದಾಖಲೆ ಸಿದ್ಧಪಡಿಸಿ. (1–2 ದಿನ)|ರಸೀದಿ ಉಳಿಸಿ SMS ಗಮನಿಸಿ. (7–14 ದಿನ)|ಬ್ಯಾಂಕ್-ಆಧಾರ್ DBT ಪರಿಶೀಲಿಸಿ ಅಧಿಕಾರಿ ಕರೆಗೆ ಉತ್ತರಿಸಿ. (10–15 ದಿನ)|ಅಭಿನಂದನೆಗಳು! ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಪರಿಶೀಲಿಸಿ.|7 ದಿನಗಳಲ್ಲಿ ಹೆಚ್ಚುವರಿ ದಾಖಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.|ತಿರಸ್ಕೃತವಾಗಿದೆ. ಕೆಳಗಿನ ಪರಿಹಾರ ತೆರೆದು ಮತ್ತೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.",
+    "उत्पन्न, वय पात्रता तपासा आणि दाखले गोळा करा. (2–3 दिवस)|सेवा केंद्रावर राहिलेली कागदपत्रे तयार करा. (1–2 दिवस)|पावती जतन करा आणि SMS पहा. (7–14 दिवस)|बँक-आधार DBT तपासा आणि कॉलला उत्तर द्या. (10–15 दिवस)|अभिनंदन! बँक पासबुक तपासा.|7 दिवसांत अतिरिक्त कागदपत्र अपलोड करा.|अर्ज नाकारला गेला. खालील उपाय उघडून पुन्हा अर्ज करा.",
+    "വരുമാനവും പ്രായവും പരിശോധിച്ച് രേഖകൾ ശേഖരിക്കുക. (2–3 ദിവസം)|ഇ-സേവ കേന്ദ്രത്തിൽ ബാക്കിയുള്ള രേഖകൾ തയ്യാറാക്കുക. (1–2 ദിവസം)|രസീത് സൂക്ഷിച്ച് SMS ശ്രദ്ധിക്കുക. (7–14 ദിവസം)|ബാങ്ക്-ആധാർ DBT പരിശോധിച്ച് കോളിന് മറുപടി നൽകുക. (10–15 ദിവസം)|അഭിനന്ദനങ്ങൾ! ബാങ്ക് പാസ്ബുക്ക് പരിശോധിക്കുക.|7 ദിവസത്തിനുള്ളിൽ കൂടുതൽ രേഖ അപ്‌ലോഡ് ചെയ്യുക.|നിരസിച്ചു. താഴെയുള്ള പരിഹാരം തുറന്ന് വീണ്ടും അപേക്ഷിക്കുക.",
+    "آمدنی اور عمر کی اہلیت چیک کریں اور سرٹیفکیٹس جمع کریں۔ (2-3 دن)|ای سیوا سینٹر سے باقی دستاویزات تیار کریں۔ (1-2 دن)|رسید محفوظ رکھیں اور SMS چیک کریں۔ (7-14 دن)|بینک آدھار DBT چیک کریں اور تصدیقی کال کا جواب دیں۔ (10-15 دن)|مبارک ہو! بینک پاس بک میں رقم چیک کریں۔|7 دنوں میں اضافی دستاویز اپ لوڈ کریں۔|درخواست مسترد ہو گئی۔ نیچے ریجیکشن فکسر کھولیں۔",
+    "আয় ও বয়সের যোগ্যতা যাচাই করে নথি সংগ্রহ করুন। (২–৩ দিন)|ই-সেবা কেন্দ্রে বাকি নথি প্রস্তুত করুন। (১–২ দিন)|রসিদ সংরক্ষণ করুন ও SMS দেখুন। (৭–১৪ দিন)|ব্যাংক-আধার DBT যাচাই করুন ও কলে সাড়া দিন। (১০–১৫ দিন)|অভিনন্দন! ব্যাংক পাসবুক পরীক্ষা করুন।|৭ দিনের মধ্যে অতিরিক্ত নথি আপলোড করুন।|প্রত্যাখ্যাত হয়েছে। নিচের সমাধান খুলে আবার আবেদন করুন।",
+    "આવક અને ઉંમરની પાત્રતા તપાસી દસ્તાવેજો એકત્રિત કરો. (2–3 દિવસ)|ઈ-સેવા કેન્દ્રમાં બાકીના દસ્તાવેજો તૈયાર કરો. (1–2 દિવસ)|રસીદ સાચવો અને SMS જુઓ. (7–14 દિવસ)|બેંક-આધાર DBT તપાસો અને કૉલનો જવાબ આપો. (10–15 દિવસ)|અભિનંદન! બેંક પાસબુક તપાસો.|7 દિવસમાં વધારાનો દસ્તાવેજ અપલોડ કરો.|નકારી કાઢવામાં આવી છે. નીચે ઉકેલ ખોલીને ફરી અરજી કરો."
+  ],
+  nextActionLabel:["👉 Next Action:","👉 அடுத்த செயல்:","👉 अगला कदम:","👉 తదుపరి చర్య:","👉 ಮುಂದಿನ ಕ್ರಮ:","👉 पुढील कृती:","👉 അടുത്ത നടപടി:","👉 اگلا قدم:","👉 পরবর্তী পদক্ষেপ:","👉 આગળનું પગલું:"],
+  prevStage:["← Prev Stage","← முந்தைய கட்டம்","← पिछला चरण","← మునుపటి దశ","← ಹಿಂದಿನ ಹಂತ","← मागील टप्पा","← മുൻ ഘട്ടം","← پچھلا مرحلہ","← আগের ধাপ","← પાછલો તબક્કો"],
+  advStage:["Advance Stage →","அடுத்த கட்டம் →","अगला चरण →","తదుపరి దశ →","ಮುಂದಿನ ಹಂತ →","पुढील टप्पा →","അടുത്ത ഘട്ടം →","اگلا مرحلہ →","পরবর্তী ধাপ →","આગળનો તબક્કો →"],
+  loadDemo:["+ Load Demo Example","+ மாதிரி விண்ணப்பம்","+ नमूना उदाहरण लोड करें","+ నమూనా ఉదాహరణ","+ ಮಾದರಿ ಉದಾಹರಣೆ","+ नमुना उदाहरण","+ മാതൃകാ ഉദಾಹരണം","+ ڈیمو مثال لوڈ کریں","+ ডেমো উদাহরণ লোড করুন","+ ડેમો ઉદાહરણ લોડ કરો"],
+  journeySub:["Guided 5-stage tracker with clear next steps for every application.","ஒவ்வொரு விண்ணப்பத்திற்கும் 5-கட்ட வழிகாட்டி மற்றும் அடுத்த செயல்.","हर आवेदन के लिए 5-चरण मार्गदर्शक और अगला कदम।","ప్రతి దరఖాస్తుకు 5-దశల మార్గదర్శి మరియు తదుపరి చర్య.","ಪ್ರತಿ ಅರ್ಜಿಗೆ 5-ಹಂತದ ಮಾರ್ಗದರ್ಶಿ.","प्रत्येक अर्जासाठी 5-टप्प्यांचे मार्गदर्शन.","ഓരോ അപേക്ഷയ്ക്കും 5-ഘട്ട വഴികാട്ടി.","ہر درخواست کے لیے 5 مراحل کی رہنمائی۔","প্রতিটি আবেদনের জন্য ৫-ধাপের গাইড।","દરેક અરજી માટે 5-તબક્કાનું માર્ગદર્શન."],
+
+  /* Alerts */
+  alertsH:["Missed Benefit Alerts","தவறவிட்ட பயன் எச்சரிக்கைகள்","छूटे हुए लाभ अलर्ट","తప్పిపోయిన ప్రయోజన హెచ్చరికలు","ತಪ್ಪಿದ ಲಾಭದ ಎಚ್ಚರಿಕೆಗಳು","हुकलेल्या लाभाचे अलर्ट","നഷ്ടമായ ആനുകൂല്യ അലേർട്ടുകൾ","رہ جانے والے فوائد کے الرٹ","মিস হওয়া সুবিধার সতর্কতা","ચૂકી ગયેલા લાભની ચેતવણીઓ"],
+  alertsSub:["Deadline alerts based on your recent searches, viewed schemes, and family profile.","உங்கள் சமீபத்திய தேடல்கள் மற்றும் குடும்ப நிலை அடிப்படையில் கடைசி தேதி எச்சரிக்கைகள்.","आपकी हाल की खोजों और परिवार की स्थिति के आधार पर अंतिम तिथि अलर्ट।","మీ ఇటీవలి శోధనలు మరియు కుటుంబ పరిస్థితి ఆధారంగా గడువు హెచ్చరికలు.","ನಿಮ್ಮ ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳ ಆಧಾರದ ಮೇಲೆ ಗಡುವು ಎಚ್ಚರಿಕೆಗಳು.","तुमच्या अलीकडील शोधांवर आधारित अंतिम मुदतीचे अलर्ट.","നിങ്ങളുടെ തിരയലുകൾ അടിസ്ഥാനമാക്കിയുള്ള അവസാന തീയതി അലേർട്ടുകൾ.","آپ کی حالیہ تلاشوں کی بنیاد پر آخری تاریخ کے الرٹ۔","আপনার সাম্প্রতিক অনুসন্ধানের ভিত্তিতে শেষ তারিখের সতর্কতা।","તમારી તાજેતરની શોધના આધારે છેલ્લી તારીખની ચેતવણીઓ."],
+  daysLeft:["days left!","நாட்கள் உள்ளன!","दिन शेष!","రోజులు మిగిలాయి!","ದಿನಗಳು ಬಾಕಿ!","दिवस शिल्लक!","ദിവസം ബാക്കി!","دن باقی!","দিন বাকি!","દિવસ બાકી!"],
+  startTracking:["+ Track","+ கண்காணி","+ ट्रैक","+ ట్రాక్","+ ಟ್ರ್ಯಾಕ್","+ ट्रॅक","+ ട്രാക്ക്","+ ٹریک","+ ট্র্যাক","+ ટ્રૅક"],
+  dismiss:["Dismiss","நீக்கு","हटाएं","తొలగించు","ವಜಾಗೊಳಿಸಿ","काढा","ഒഴിവാക്കുക","ختم کریں","বাতিল","કાઢો"],
+  recentSearches:["Recent Search History","சமீபத்திய தேடல் வரலாறு","हाल की खोज इतिहास","ఇటీవలి శోధన చరిత్ర","ಇತ್ತೀಚಿನ ಹುಡುಕಾಟ ಇತಿಹಾಸ","अलीकडील शोध इतिहास","അടുത്തകാലത്തെ തിരയലുകൾ","حالیہ تلاش کی تاریخ","সাম্প্রতিক অনুসন্ধান","તાજેતરની શોધ"],
+  clearHistory:["Clear History","வரலாற்றை அழி","इतिहास साफ़ करें","చరిత్రను క్లియర్ చేయండి","ಇತಿಹಾಸ ಅಳಿಸಿ","इतिहास साफ करा","ചരിത്രം മായ്ക്കുക","تاریخ صاف کریں","ইতিহাস মুছুন","ઇતિહાસ સાફ કરો"],
+
+  /* AI Finder Wizard */
+  q1:["Step 1: Who in your family needs help? (Tap one or more)","படி 1: உங்கள் குடும்பத்தில் யாருக்கு உதவி தேவை?","चरण 1: आपके परिवार में किसे मदद चाहिए?","దశ 1: మీ కుటుంబంలో ఎవరికి సహాయం కావాలి?","ಹಂತ 1: ನಿಮ್ಮ ಕುಟುಂಬದಲ್ಲಿ ಯಾರಿಗೆ ಸಹಾಯ ಬೇಕು?","टप्पा 1: तुमच्या कुटुंबात कोणाला मदत हवी?","ഘട്ടം 1: നിങ്ങളുടെ കുടുംബത്തിൽ ആർക്കാണ് സഹായം വേണ്ടത്?","مرحلہ 1: آپ کے خاندان میں کس کو مدد چاہیے؟","ধাপ ১: আপনার পরিবারে কার সাহায্য প্রয়োজন?","પગલું 1: તમારા પરિવારમાં કોને મદદ જોઈએ છે?"],
+  q2:["Step 2: Annual Family Income","படி 2: குடும்ப ஆண்டு வருமானம்","चरण 2: वार्षिक पारिवारिक आय","దశ 2: కుటుంబ వార్షిక ఆదాయం","ಹಂತ 2: ಕುಟುಂಬದ ವಾರ್షಿಕ ಆದಾಯ","टप्पा 2: कौटुंबिक वार्षिक उत्पन्न","ഘട്ടം 2: കുടുംബത്തിന്റെ വാർഷിക വരുമാനം","مرحلہ 2: خاندان کی سالانہ آمدنی","ধাপ ২: পরিবারের বার্ষিক আয়","પગલું 2: પરિવારની વાર્ષિક આવક"],
+  q3:["Step 3: Home, Land & Urgent Needs (or Speak your situation)","படி 3: வீடு, நிலம் & அவசரத் தேவைகள் (அல்லது பேசுங்கள்)","चरण 3: घर, भूमि और जरूरी आवश्यकताएं (या बोलें)","దశ 3: ఇల్లు, భూమి & అవసరాలు (లేదా మాట్లాడండి)","ಹಂತ 3: ಮನೆ, ಭೂಮಿ ಮತ್ತು ಅಗತ್ಯಗಳು (ಅಥವಾ ಮಾತನಾಡಿ)","टप्पा 3: घर, जमीन आणि गरजा (किंवा बोला)","ഘട്ടം 3: വീട്, ഭൂമി & ആവശ്യങ്ങൾ (അല്ലെങ്കിൽ സംസാരിക്കൂ)","مرحلہ 3: گھر، زمین اور ضروریات (یا بولیں)","ধাপ ৩: বাড়ি, জমি ও জরুরি প্রয়োজন (বা বলুন)","પગલું 3: ઘર, જમીન અને જરૂરિયાતો (અથવા બોલો)"],
+  speakSituation:["Speak Your Situation","உங்கள் நிலையைப் பேசு","अपनी स्थिति बोलें","మీ పరిస్థితి చెప్పండి","ನಿಮ್ಮ ಸ್ಥಿತಿ ಮಾತನಾಡಿ","तुमची स्थिती बोला","സാഹചര്യം പറയുക","اپنے حالات بولیں","আপনার অবস্থা বলুন","તમારી સ્થિતિ બોલો"],
+  findBestBtn:["Find Best Schemes","சிறந்த திட்டங்களைக் காண்","सर्वश्रेष्ठ योजनाएं खोजें","ఉత్తమ పథకాలు కనుగొనండి","ಉತ್ತಮ ಯೋಜನೆ ಹುಡುಕಿ","सर्वोत्तम योजना शोधा","മികച്ച പദ്ധതികൾ കണ്ടെത്തൂ","بہترین اسکیمیں تلاش کریں","সেরা প্রকল্প খুঁজুন","શ્રેષ્ઠ યોજનાઓ શોધો"],
+
+  /* Rejector */
+  preCheckTab:["Pre-Submit Risk Analyzer","முன் சரிபார்ப்பு அபாய பகுப்பாய்வு","पूर्व-जांच जोखिम विश्लेषक","ముందస్తు ప్రమాద తనిఖీ","ಪೂರ್ವ ಅಪಾಯ ವಿಶ್ಲೇಷಕ","पूर्व-तपासणी धोका विश्लेषक","പ്രീ-സബ്മിറ്റ് റിസ്ക്","پری سبمٹ رسک چیکر","প্রি-সাবমিট ঝুঁকি বিশ্লেষক","પ્રી-સબમિટ જોખમ વિશ્લેષક"],
+  fixerTab:["Rejected Application Fixer","நிராகரிக்கப்பட்ட விண்ணப்பத் தீர்வு","अस्वीकृत आवेदन सुधारक","తిరస్కరించబడిన దరఖాస్తు పరిష్కారం","ತಿರಸ್ಕೃತ ಅರ್ಜಿ ಪರಿಹಾರ","नाकारलेला अर्ज उपाय","നിരസിച്ച അപേക്ഷ പരിഹാരം","مسترد درخواست فکسر","প্রত্যাখ্যাত আবেদন সমাধান","નકારાયેલ અરજી ઉકેલ"],
+  selectScheme:["Select Scheme to Check:","சரிபார்க்க திட்டத்தைத் தேர்ந்தெடுக்கவும்:","जांच के लिए योजना चुनें:","పథకాన్ని ఎంచుకోండి:","ಯೋಜನೆ ಆರಿಸಿ:","योजना निवडा:","പദ്ധതി തിരഞ്ഞെടുക്കുക:","اسکیم منتخب کریں:","প্রকল্প নির্বাচন করুন:","યોજના પસંદ કરો:"],
+  checkRiskBtn:["Calculate Rejection Risk","நிராகரிப்பு அபாயத்தைக் கணக்கிடு","अस्वीकृति जोखिम जांचें","తిరస్కరణ ప్రమాదం తనిఖీ చేయండి","ತಿರಸ್ಕಾರ ಅಪಾಯ ಪರಿಶೀಲಿಸಿ","नकार धोका तपासा","അപകടസാധ്യത പരിശോധിക്കുക","خطرہ چیک کریں","ঝুঁকি পরীক্ষা করুন","જોખમ તપાસો"],
+  selectRejReason:["Select Rejection Reason:","நிராகரிப்பு காரணத்தைத் தேர்ந்தெடுக்கவும்:","अस्वीकृति का कारण चुनें:","తిరస్కరణ కారణం ఎంచుకోండి:","ತಿರಸ್ಕಾರದ ಕಾರಣ ಆರಿಸಿ:","नकाराचे कारण निवडा:","നിരസിച്ച കാരണം തിരഞ്ഞെടുക്കുക:","رد ہونے کی وجہ منتخب کریں:","প্রত্যাখ্যানের কারণ নির্বাচন করুন:","નકારનું કારણ પસંદ કરો:"],
+  speakReason:["Speak Reason","காரணத்தைப் பேசு","कारण बोलें","కారణం చెప్పండి","ಕಾರಣ ಮಾತನಾಡಿ","कारण बोला","കാരണം പറയുക","وجہ بولیں","কারণ বলুন","કારણ બોલો"],
+  getFixBtn:["Get Recovery & Re-Apply Plan","மீண்டும் விண்ணப்பிக்கும் திட்டம்","पुनः आवेदन योजना पाएं","మళ్ళీ దరఖాస్తు ప్రణాళిక","ಮರು-ಅರ್ಜಿ ಯೋಜನೆ","पुन्हा अर्ज योजना","വീണ്ടും അപേക്ഷിക്കൽ പദ്ധതി","دوبارہ درخواست کا منصوبہ","পুনরায় আবেদনের পরিকল্পনা","ફરી અરજી યોજના"],
+
+  /* Original labels */
+  schemeName:["Scheme name","திட்டத்தின் பெயர்","योजना का नाम","పథకం పేరు","ಯೋಜನೆಯ ಹೆಸರು","योजनेचे नाव","പദ്ധതിയുടെ പേര്","اسکیم کا نام","প্রকল্পের নাম","યોજનાનું નામ"],
+  refNo:["Reference number","குறிப்பு எண்","संदर्भ संख्या","రిఫరెన్స్ నంబర్","ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ","संदर्भ क्रमांक","റഫറൻസ് നമ്പർ","ریفرنس نمبر","রেফারেন্স নম্বর","રેફરન્સ નંબર"],
+  saveApp:["Save application","விண்ணப்பத்தைச் சேமி","आवेदन सहेजें","దరఖాస్తు సేవ్","ಅರ್ಜಿ ಉಳಿಸಿ","अर्ज जतन करा","അപേക്ഷ സേവ്","درخواست محفوظ کریں","আবেদন সংরক্ষণ","અરજી સાચવો"],
+  savedH:["My Saved Schemes","என் சேமித்த திட்டங்கள்","मेरी सहेजी योजनाएं","నా సేవ్ చేసిన పథకాలు","ನನ್ನ ಉಳಿಸಿದ ಯೋಜನೆಗಳು","माझ्या जतन केलेल्या योजना","എന്റെ സേവ് ചെയ്ത പദ്ധതികൾ","میری محفوظ اسکیمیں","আমার সংরক্ষিত প্রকল্প","મારી સાચવેલ યોજનાઓ"],
+  recoH:["Recommended for you","உங்களுக்குப் பரிந்துரை","आपके लिए सुझाव","మీకు సూచనలు","ನಿಮಗೆ ಶಿಫಾರಸು","तुमच्यासाठी सुचवलेले","നിങ്ങൾക്കുള്ള നിർദ്ദേശങ്ങൾ","آپ کے لیے تجویز کردہ","আপনার জন্য সুপারিশকৃত","તમારા માટે ભલામણ"],
+  appsH:["Smart Application Journey Tracker","ஸ்மார்ட் விண்ணப்பப் பயண கண்காணிப்பு","स्मार्ट आवेदन यात्रा ट्रैकर","స్మార్ట్ దరఖాస్తు ప్రయాణం","ಸ್ಮಾರ್ಟ್ ಅರ್ಜಿ ಪ್ರಯಾಣ","स्मार्ट अर्ज प्रवास","സ്മാർട്ട് അപേക്ഷാ യാത്ര","سمارٹ درخواست سفر ٹریکر","স্মার্ট আবেদন যাত্রা ট্র্যাকার","સ્માર્ટ અરજી સફર ટ્રૅકર"],
+  none:["Nothing here yet.","இன்னும் எதுவும் இல்லை.","अभी कुछ नहीं।","ఇంకా ఏమీ లేదు.","ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.","अजून काही नाही.","ഇതുവരെ ഒന്നുമില്ല.","ابھی یہاں کچھ نہیں ہے۔","এখনো কিছু নেই।","હજુ અહીં કંઈ નથી."],
+  centre:["📍 Find e-Sevai centre","📍 இ-சேவை மையம்","📍 ई-सेवा केंद्र","📍 ఈ-సేవ కేంద్రం","📍 ಇ-ಸೇವಾ ಕೇಂದ್ರ","📍 सेवा केंद्र","📍 ഇ-സേവ കേന്ദ്രം","📍 ای سیوا سینٹر","📍 ই-সেবা কেন্দ্র","📍 ઈ-સેવા કેન્દ્ર"],
+  gPh:["Describe your issue or idea...","உங்கள் பிரச்சினையை எழுதுங்கள்...","अपनी समस्या लिखें...","మీ సమస్య రాయండి...","ನಿಮ್ಮ ಸಮಸ್ಯೆ ಬರೆಯಿರಿ...","तुमची समस्या लिहा...","നിങ്ങളുടെ പ്രശ്നം എഴുതുക...","اپنا مسئلہ یا تجویز لکھیں...","আপনার সমস্যা বা মতামত লিখুন...","તમારી સમસ્યા અથવા સૂચન લખો..."],
+  submit:["Submit","சமர்ப்பி","जमा करें","సమర్పించు","ಸಲ್ಲಿಸಿ","सादर करा","സമർപ്പിക്കുക","جمع کرائیں","জমা দিন","સબમિટ કરો"],
+  aboutT:["Makkal Sevai helps rural and village citizens find government schemes in 10 Indian languages with full voice control, AI situation matching, 5-stage application journey tracking, missed benefit deadline alerts, and rejection prevention. It is a citizen guide, not an official government site. All records stay privately on your own device.","மக்கள் சேவை, கிராமப்புற மக்கள் 10 இந்திய மொழிகளில் குரல் கட்டுப்பாடு, AI திட்டத் தேடல், 5-கட்ட விண்ணப்பக் கண்காணிப்பு, கடைசி தேதி எச்சரிக்கை மற்றும் நிராகரிப்பு தடுப்புடன் அரசுத் திட்டங்களை அறிய உதவுகிறது. இது வழிகாட்டி மட்டுமே; பதிவுகள் உங்கள் சாதனத்தில் மட்டுமே இருக்கும்.","मक्कल सेवै ग्रामीण नागरिकों को 10 भारतीय भाषाओं में वॉइस कंट्रोल, AI योजना खोजक, स्मार्ट आवेदन यात्रा, अंतिम तिथि अलर्ट और अस्वीकृति रक्षक के साथ सरकारी योजनाएं खोजने में मदद करता है। सभी रिकॉर्ड आपके डिवाइस पर सुरक्षित रहते हैं।","మక్కల్ సేవై గ్రామీణ పౌరులకు 10 భారతీయ భాషల్లో వాయిస్ కంట్రోల్, AI పథకం ఫైండర్ మరియు స్మార్ట్ ట్రాకింగ్‌తో ప్రభుత్వ పథకాలు తెలుసుకోవడానికి సహాయపడుతుంది. రికార్డులు మీ పరికరంలోనే ఉంటాయి.","ಮಕ್ಕಳ್ ಸೇವೈ ಗ್ರಾಮೀಣ ನಾಗರಿಕರಿಗೆ 10 ಭಾರತೀಯ ಭಾಷೆಗಳಲ್ಲಿ ಧ್ವನಿ ನಿಯಂತ್ರಣ ಮತ್ತು AI ಯೋಜನೆ ಹುಡುಕಾಟದ ಮೂಲಕ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ತಿಳಿಯಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.","मक्कल सेवै ग्रामीण नागरिकांना 10 भारतीय भाषांमध्ये व्हॉइस कंट्रोल आणि AI योजना शोधकासह सरकारी योजना शोधायला मदत करते.","മക്കൾ സേവൈ ഗ്രാമീണ പൗരന്മാർക്ക് 10 ഇന്ത്യൻ ഭാഷകളിൽ വോയിസ് കൺട്രോൾ, AI പദ്ധതി കണ്ടെത്തൽ എന്നിവയിലൂടെ സർക്കാർ പദ്ധതികൾ അറിയാൻ സഹായിക്കുന്നു.","مکل سیوائی دیہی شہریوں کو 10 ہندوستانی زبانوں میں وائس کنٹرول، AI اسکیم فائنڈر اور سمارٹ ٹریکنگ کے ساتھ سرکاری اسکیمیں تلاش کرنے میں مدد کرتا ہے۔ تمام ریکارڈ آپ کے آلے پر محفوظ رہتے ہیں۔","মক্কল সেবাই গ্রামীণ নাগরিকদের ১০টি ভারতীয় ভাষায় ভয়েস কন্ট্রোল, AI প্রকল্প অনুসন্ধান ও স্মার্ট ট্র্যাকিংয়ের মাধ্যমে সরকারি প্রকল্প জানতে সাহায্য করে।","મક્કલ સેવાઈ ગ્રામીણ નાગરિકોને 10 ભારતીય ભાષાઓમાં વોઇસ કંટ્રોલ, AI યોજના શોધક અને સ્માર્ટ ટ્રૅકિંગ સાથે સરકારી યોજનાઓ જાણવામાં મદદ કરે છે."]
+};
+
+const DN = {
+  "Identity Proof":["Identity Proof","அடையாளச் சான்று","पहचान प्रमाण","గుర్తింపు రుజువు","ಗುರುತಿನ ಪುರಾವೆ","ओळखीचा पुरावा","തിരിച്ചറിയൽ രേഖ","شناختی ثبوت","পরিচয়পত্র","ઓળખનો પુરાવો"],
+  "Income Certificate":["Income Certificate","வருமானச் சான்றிதழ்","आय प्रमाणपत्र","ఆదాయ ధృవపత్రం","ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ","उत्पन्नाचा दाखला","വരുമാന സർട്ടിഫിക്കറ്റ്","آمدنی کا سرٹیفکیٹ","আয়ের শংসাপত্র","આવકનો દાખલો"],
+  "Community Certificate":["Community Certificate","வகுப்புச் சான்றிதழ்","समुदाय प्रमाणपत्र","సామాజిక వర్గ ధృవపత్రం","ಸಮುದಾಯ ಪ್ರಮಾಣಪತ್ರ","जात प्रमाणपत्र","സമുദായ സർട്ടിഫിക്കറ്റ്","کمیونٹی سرٹیفکیٹ","জাতিগত শংসাপত্র","જાતિનો દાખલો"],
+  "Residence Certificate":["Residence Certificate","இருப்பிடச் சான்றிதழ்","निवास प्रमाणपत्र","నివాస ధృవపత్రం","ವಾಸಸ್ಥಳ ಪ್ರಮಾಣಪತ್ರ","रहिवासी दाखला","താമസ സർട്ടിഫിക്കറ്റ്","رہائشی سرٹیفکیٹ","বাসস্থানের শংসাপত্র","રહેઠાણનો પુરાવો"],
+  "Bank Passbook":["Bank Passbook","வங்கிக் கணக்குப் புத்தகம்","बैंक पासबुक","బ్యాంక్ పాస్‌బుక్","ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್","बँक पासबुक","ബാങ്ക് പാസ്ബുക്ക്","بینک پاس بک","ব্যাংক পাসবুক","બેંક પાસબુક"],
+  "Education Certificate":["Education Certificate","கல்விச் சான்றிதழ்","शैक्षणिक प्रमाणपत्र","విద్యా ధృవపత్రం","ಶೈಕ್ಷಣಿಕ ಪ್ರಮಾಣಪತ್ರ","शैक्षणिक प्रमाणपत्र","വിദ്യാഭ്യാസ സർട്ടിഫിക്കറ്റ്","تعلیمی سرٹیفکیٹ","শিক্ষাগত শংসাপত্র","શૈક્ષણિક પ્રમાણપત્ર"],
+  "Age Proof":["Age Proof","வயதுச் சான்று","आयु प्रमाण","వయస్సు రుజువు","ವಯಸ್ಸಿನ ಪುರಾವೆ","वयाचा पुरावा","പ്രായ രേഖ","عمر کا ثبوت","বয়সের প্রমাণ","ઉંમરનો પુરાવો"],
+  "Disability Certificate":["Disability Certificate","மாற்றுத்திறன் சான்றிதழ்","दिव्यांग प्रमाणपत्र","దివ్యాంగ ధృవపత్రం","ವಿಕಲಚೇತನ ಪ್ರಮಾಣಪತ್ರ","दिव्यांग प्रमाणपत्र","ഭിന്നശേഷി സർട്ടിഫിക്കറ്റ്","معذوری کا سرٹیفکیٹ","প্রতিবন্ধী শংসাপত্র","દિવ્યાંગ પ્રમાણપત્ર"],
+  "Land Documents":["Land Documents","நில ஆவணங்கள்","भूमि दस्तावेज़","భూమి పత్రాలు","ಭೂ ದಾಖಲೆಗಳು","जमिनीची कागदपत्रे","ഭൂരേഖകൾ","زمین کے کاغذات","জমির দলিল","જમીનના દસ્તાવેજો"],
+  "Ration Card":["Ration Card","குடும்ப அட்டை","राशन कार्ड","రేషన్ కార్డు","ರೇಷನ್ ಕಾರ್ಡ್","रेशन कार्ड","റേഷൻ കാർഡ്","راشن کارڈ","রেশন কার্ড","રેશન કાર્ડ"],
+  "Medical/Pregnancy Proof":["Medical / Pregnancy Proof","மருத்துவ / கர்ப்பகால சான்று","चिकित्सा / गर्भावस्था प्रमाण","వైద్య / గర్భధారణ రుజువు","ವೈದ್ಯಕೀಯ / ಗರ್ಭಧಾರಣೆ ಪುರಾವೆ","वैद्यकीय / गर्भधारणा पुरावा","മെഡിക്കൽ / ഗർഭകാല രേഖ","میڈیکل / حمل کا ثبوت","মেডিকেল / গর্ভাবস্থার প্রমাণ","તબીબી / ગર્ભાવસ્થા પુરાવો"],
+  "Job/Artisan ID":["Job / Artisan ID","தொழிலாளர் / கைவினைஞர் அட்டை","श्रमिक / कारीगर पहचान पत्र","కార్మిక / కళాకారుల ఐడి","ಕಾರ್ಮಿಕ / ಕುಶಲಕರ್ಮಿ ಗುರುತಿನ ಚೀಟಿ","कामगार / कारागीर ओळखपत्र","തൊഴിലാളി / കരകൗശല ഐഡി","مزدور / کاریگر آئی ڈی","শ্রমিক / কারিগর আইডি","કામદાર / કારીગર આઈડી"]
+};
+
+const CATS = [
+  {k:"all", l:["All (15)","அனைத்தும் (15)","सभी (15)","అన్నీ (15)","ಎಲ್ಲಾ (15)","सर्व (15)","എല്ലാം (15)","سب (15)","সব (১৫)","બધા (15)"]},
+  {k:"edu", l:["🎓 Education","🎓 கல்வி","🎓 शिक्षा","🎓 విద్య","🎓 ಶಿಕ್ಷಣ","🎓 शिक्षण","🎓 വിദ്യാഭ്യാസം","🎓 تعلیم","🎓 শিক্ষা","🎓 શિક્ષણ"]},
+  {k:"women", l:["👩 Women & Child","👩 மகளிர் & குழந்தை","👩 महिला व बाल","👩 మహిళా & శిశు","👩 ಮಹಿಳಾ & ಮಕ್ಕಳ","👩 महिला व बाल","👩 വനിതാ & ശിശു","👩 خواتین و اطفال","👩 নারী ও শিশু","👩 મહિલા અને બાળ"]},
+  {k:"farm", l:["🌾 Farmer","🌾 விவசாயி","🌾 किसान","🌾 రైతు","🌾 ರೈತ","🌾 शेतकरी","🌾 കർഷകൻ","🌾 کسان","🌾 কৃষক","🌾 ખેડૂત"]},
+  {k:"pension", l:["👴 Pension & Aid","👴 ஓய்வூதியம்","👴 पेंशन व सहायता","👴 పింఛను","👴 ಪಿಂಚಣಿ","👴 निवृत्तीवेतन","👴 പെൻഷൻ","👴 پنشن","👴 পেনশন","👴 પેન્શન"]},
+  {k:"home", l:["🏠 Home & Health","🏠 வீடு & நலம்","🏠 आवास व स्वास्थ्य","🏠 ఇల్లు & ఆరోగ్యం","🏠 ಮನೆ & ಆರೋಗ್ಯ","🏠 घर व आरोग्य","🏠 വീട് & ആരോഗ്യം","🏠 گھر اور صحت","🏠 বাড়ি ও স্বাস্থ্য","🏠 ઘર અને આરોગ્ય"]},
+  {k:"jobs", l:["🛠️ Jobs & Business","🛠️ வேலை & தொழில்","🛠️ रोजगार व व्यापार","🛠️ ఉపాధి & వ్యాపారం","🛠️ ಉದ್ಯೋಗ & ವ್ಯಾಪಾರ","🛠️ रोजगार व व्यवसाय","🛠️ തൊഴിൽ & ബിസിനസ്സ്","🛠️ روزگار اور کاروبار","🛠️ কাজ ও ব্যবসা","🛠️ રોજગાર અને વ્યવસાય"]}
+];
+let activeCat = "all";
+
+/* All 15 Schemes (7 Original + 8 New) with 10-Language Names, URLs, Docs & Voice Keywords */
+const S = [
+  {id:0, cat:"edu", ic:"🎓", daysLeft:5, benefit:"₹10,000 – ₹50,000 / year", n:["Education Scholarship","கல்வி உதவித்தொகை","शिक्षा छात्रवृत्ति","విద్యా ఉపకారవేతనం","ಶಿಕ್ಷಣ ವಿದ್ಯಾರ್ಥಿವೇತನ","शिक्षण शिष्यवृत्ती","വിദ്യാഭ്യാസ സ്കോളർഷിപ്പ്","تعلیمی وظیفہ","শিক্ষা বৃত্তি","શિક્ષણ શિષ્યવૃત્તિ"], docs:["Identity Proof","Income Certificate","Community Certificate","Bank Passbook","Education Certificate"], url:"https://scholarships.gov.in", kw:["scholarship","student","education","college","school","கல்வி","மாணவர்","छात्रवृत्ति","विद्यार्थी","وظیفہ","বৃত্তি","શિષ્યવૃત્તિ"], tags:{roles:["student"], needs:["edu"], income:["bpl","low"]}},
+  {id:1, cat:"pension", ic:"👴", daysLeft:11, benefit:"₹1,000 – ₹1,500 / month", n:["Old Age Pension","முதியோர் ஓய்வூதியம்","वृद्धावस्था पेंशन","వృద్ధాప్య పింఛను","ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ","वृद्धापकाळ निवृत्तीवेतन","വാർദ്ധക്യ പെൻഷൻ","بڑھاپا پنشن","বার্ধক্য ভাতা","વૃદ્ધાવસ્થા પેન્શન"], docs:["Identity Proof","Age Proof","Income Certificate","Bank Passbook"], url:"https://www.india.gov.in", kw:["pension","elderly","old","senior","முதியோர்","ஓய்வூதியம்","पेंशन","वृद्ध","پنشن","ভাতা","પેન્શન"], tags:{roles:["elderly"], needs:["health"], income:["bpl","low"]}},
+  {id:2, cat:"home", ic:"🏠", daysLeft:18, benefit:"Up to ₹2.5 Lakh subsidy", n:["Housing Assistance","வீட்டு வசதி உதவி","आवास सहायता","గృహ సహాయం","ಮನೆ ನೆರವು","घरकुल सहाय्य","ഭവന സഹായം","رہائشی امداد","আবাসন সহায়তা","આવાસ સહાય"], docs:["Identity Proof","Income Certificate","Residence Certificate","Land Documents","Ration Card"], url:"https://pmay-urban.gov.in", kw:["housing","house","home","pmay","வீடு","आवास","घर","مکان","বাড়ি","ઘર"], tags:{roles:["lowinc","farmer","woman","worker"], needs:["nohouse"], income:["bpl","low"]}},
+  {id:3, cat:"pension", ic:"♿", daysLeft:25, benefit:"₹1,500 / month + UDID aid", n:["Disability Support","மாற்றுத்திறனாளி ஆதரவு","दिव्यांग सहायता","దివ్యాంగుల సహాయం","ವಿಕಲಚೇತನ ಬೆಂಬಲ","दिव्यांग सहाय्य","ഭിന്നശേഷി സഹായം","معذور افراد کی امداد","প্রতিবন্ধী সহায়তা","દિવ્યાંગ સહાય"], docs:["Identity Proof","Disability Certificate","Income Certificate","Bank Passbook"], url:"https://www.swavlambancard.gov.in", kw:["disability","disabled","divyang","மாற்றுத்திறனாளி","दिव्यांग","معذور","প্রতিবন্ধী","દિવ્યાંગ"], tags:{roles:["disabled"], needs:["health"], income:["bpl","low","high"]}},
+  {id:4, cat:"farm", ic:"🌾", daysLeft:9, benefit:"₹6,000 / year (DBT)", n:["Farmer Income Support","விவசாயி வருமான உதவி","किसान आय सहायता","రైతు ఆదాయ సహాయం","ರೈತ ಆದಾಯ ಬೆಂಬಲ","शेतकरी उत्पन्न सहाय्य","കർഷക വരുമാന സഹായം","کسان آمدنی امداد","কৃষক আয় সহায়তা","ખેડૂત આવક સહાય"], docs:["Identity Proof","Land Documents","Bank Passbook","Residence Certificate"], url:"https://pmkisan.gov.in", kw:["farmer","kisan","agriculture","farm","விவசாயி","किसान","రైతు","ರೈತ","शेतकरी","കർഷകൻ","کسان","কৃষক","ખેડૂત"], tags:{roles:["farmer"], needs:["land"], income:["bpl","low","high"]}},
+  {id:5, cat:"home", ic:"🏥", daysLeft:15, benefit:"₹5 Lakh / year hospital cover", n:["Health Insurance","மருத்துவக் காப்பீடு","स्वास्थ्य बीमा","ఆరోగ్య బీమా","ಆರೋಗ್ಯ ವಿಮೆ","आरोग्य विमा","ആരോഗ്യ ഇൻഷുറൻസ്","صحت انشورنس","স্বাস্থ্য বীমা","આરોગ્ય વીમો"], docs:["Identity Proof","Income Certificate","Residence Certificate","Ration Card"], url:"https://pmjay.gov.in", kw:["health","insurance","hospital","medical","மருத்துவம்","स्वास्थ्य","ఆరోగ్య","ಆರೋಗ್ಯ","आरोग्य","ആരോഗ്യ","صحت","স্বাস্থ্য","આરોગ્ય"], tags:{roles:["lowinc","elderly","farmer","woman","disabled","worker"], needs:["health"], income:["bpl","low"]}},
+  {id:6, cat:"women", ic:"👩", daysLeft:7, benefit:"₹1,000 / month direct aid", n:["Women's Support Scheme","மகளிர் உதவித் திட்டம்","महिला सहायता योजना","మహిళా సహాయ పథకం","ಮಹಿಳಾ ಬೆಂಬಲ ಯೋಜನೆ","महिला सहाय्य योजना","വനിതാ സഹായ പദ്ധതി","خواتین امدادی اسکیم","নারী সহায়তা প্রকল্প","મહિલા સહાય યોજના"], docs:["Identity Proof","Residence Certificate","Bank Passbook","Income Certificate","Ration Card"], url:"https://www.tn.gov.in", kw:["women","woman","mahila","மகளிர்","பெண்","महिला","మహిళ","ಮಹಿಳಾ","വനിതാ","خواتین","নারী","મહિલા"], tags:{roles:["woman"], needs:["nohouse","health"], income:["bpl","low"]}},
+  {id:7, cat:"women", ic:"🤰", daysLeft:6, benefit:"₹5,000 – ₹6,000+ maternity aid", n:["Maternity Benefit Scheme (PMMVY)","மகப்பேறு உதவித் திட்டம் (PMMVY)","मातृत्व लाभ योजना (PMMVY)","మాతృత్వ ప్రయోజన పథకం (PMMVY)","ಮಾತೃತ್ವ ಲಾಭ ಯೋಜನೆ (PMMVY)","मातृत्व लाभ योजना (PMMVY)","മാതൃത്വ ആനുകൂല്യ പദ്ധതി (PMMVY)","زچگی امدادی اسکیم (PMMVY)","মাতৃত্বকালীন সুবিধা প্রকল্প (PMMVY)","માતૃત્વ લાભ યોજના (PMMVY)"], docs:["Identity Proof","Medical/Pregnancy Proof","Bank Passbook","Residence Certificate"], url:"https://pmmvy.wcd.gov.in", kw:["maternity","pregnant","mother","baby","pmmvy","மகப்பேறு","கர்ப்பிணி","मातृत्व","गर्भवती","زچگی","মাতৃত্ব","માતૃત્વ"], tags:{roles:["pregnant","woman"], needs:["health"], income:["bpl","low"]}},
+  {id:8, cat:"jobs", ic:"⛏️", daysLeft:14, benefit:"100 days guaranteed wage work/year", n:["Rural Employment Guarantee (MGNREGA)","கிராமப்புற வேலைவாய்ப்பு உறுதி (MGNREGA)","ग्रामीण रोजगार गारंटी (MGNREGA)","గ్రామీణ ఉపాధి హామీ (MGNREGA)","ಗ್ರಾಮೀಣ ಉದ್ಯೋಗ ಖಾತರಿ (MGNREGA)","ग्रामीण रोजगार हमी (MGNREGA)","ഗ്രാമീണ തൊഴിലുറപ്പ് (MGNREGA)","دیہی روزگار گارنٹی (MGNREGA)","গ্রামীণ কর্মসংস্থান গ্যারান্টি (MGNREGA)","ગ્રામીણ રોજગાર ગેરંટી (MGNREGA)"], docs:["Identity Proof","Residence Certificate","Bank Passbook","Job/Artisan ID"], url:"https://nrega.nic.in", kw:["nrega","mgnrega","employment","work","wage","rural","வேலைவாய்ப்பு","100 நாள்","रोजगार","मनरेगा","روزگار","কর্মসংস্থান","રોજગાર"], tags:{roles:["worker","lowinc","farmer"], needs:["nohouse"], income:["bpl","low"]}},
+  {id:9, cat:"home", ic:"🔥", daysLeft:8, benefit:"Free LPG cylinder + stove subsidy", n:["Free LPG Gas Connection (Ujjwala)","இலவச சமையல் எரிவாயு (உஜ்வாலா)","मुफ्त एलपीजी गैस कनेक्शन (उज्ज्वला)","ఉచిత ఎల్‌పిజి గ్యాస్ (ఉజ్వల)","ಉಚಿತ ಎಲ್‌ಪಿಜಿ ಗ್ಯಾಸ್ (ಉಜ್ವಲ)","मोफत एलपीजी गॅस (उज्ज्वला)","സൗജന്യ എൽപിജി ഗ്യാസ് (ഉജ്ജ്വല)","مفت ایل پی جی گیس (اجولا)","বিনামূল্যে এলপিজি গ্যাস (উজ্জ্বলা)","મફત એલપીજી ગેસ (ઉજ્જવલા)"], docs:["Identity Proof","Ration Card","Residence Certificate","Bank Passbook"], url:"https://www.pmuy.gov.in", kw:["gas","lpg","ujjwala","cylinder","stove","எரிவாயு","கேஸ்","गैस","उज्ज्वला","گیس","গ্যাস","ગેસ"], tags:{roles:["woman","lowinc"], needs:["lpg","nohouse"], income:["bpl","low"]}},
+  {id:10, cat:"farm", ic:"⛈️", daysLeft:10, benefit:"Flood, drought & crop loss cover", n:["Crop Insurance (PM Fasal Bima)","பயிர்க் காப்பீடு (PMFBY)","फसल बीमा योजना (PMFBY)","పంటల బీమా పథకం (PMFBY)","ಬೆಳೆ ವಿಮೆ ಯೋಜನೆ (PMFBY)","पीक विमा योजना (PMFBY)","വിള ഇൻഷുറൻസ് (PMFBY)","فصل بیمہ اسکیم (PMFBY)","শস্য বীমা প্রকল্প (PMFBY)","પાક વીમા યોજના (PMFBY)"], docs:["Identity Proof","Land Documents","Bank Passbook","Residence Certificate"], url:"https://pmfby.gov.in", kw:["crop","fasal","bima","flood","drought","பயிர்","காப்பீடு","फसल","बीमा","فصل","শস্য","પાક"], tags:{roles:["farmer"], needs:["crop","land"], income:["bpl","low","high"]}},
+  {id:11, cat:"pension", ic:"🕊️", daysLeft:16, benefit:"Monthly pension for widows & single women", n:["Widow & Destitute Pension (NSAP)","விதவை மற்றும் ஆதரவற்றோர் ஓய்வூதியம்","विधवा एवं निराश्रित पेंशन (NSAP)","వితంతు పింఛను పథకం (NSAP)","ವಿಧವಾ ಪಿಂಚಣಿ ಯೋಜನೆ (NSAP)","विधवा निवृत्तीवेतन योजना (NSAP)","വിധവാ പെൻഷൻ പദ്ധതി (NSAP)","بیوہ اور بے سہارا پنشن (NSAP)","বিধবা ও দুস্থ ভাতা (NSAP)","વિધવા પેન્શન યોજના (NSAP)"], docs:["Identity Proof","Income Certificate","Residence Certificate","Bank Passbook"], url:"https://nsap.nic.in", kw:["widow","destitute","nsap","single","விதவை","विधवा","వితంతు","ವಿಧವಾ","വിധവ","بیوہ","বিধবা","વિધવા"], tags:{roles:["woman","lowinc"], needs:["health","nohouse"], income:["bpl","low"]}},
+  {id:12, cat:"jobs", ic:"💻", daysLeft:12, benefit:"Free certified skill training + placement", n:["Youth Skill & Job Training (PMKVY)","இளைஞர் திறன் & வேலை பயிற்சி (PMKVY)","युवा कौशल एवं रोजगार प्रशिक्षण (PMKVY)","యువత నైపుణ్య శిక్షణ (PMKVY)","ಯುವ ಕೌಶಲ್ಯ ತರಬೇತಿ (PMKVY)","युवा कौशल्य प्रशिक्षण (PMKVY)","യുവജന നൈപുണ്യ പരിശീലനം (PMKVY)","نوجوان ہنر اور روزگار تربیت (PMKVY)","যুব দক্ষতা ও চাকরি প্রশিক্ষণ (PMKVY)","યુવા કૌશલ્ય અને નોકરી તાલીમ (PMKVY)"], docs:["Identity Proof","Education Certificate","Bank Passbook"], url:"https://www.skillindiadigital.gov.in", kw:["skill","youth","job","training","pmkvy","திறன்","இளைஞர்","कौशल","युवा","ہنر","দক্ষতা","કૌશલ્ય"], tags:{roles:["youth","student"], needs:["edu"], income:["bpl","low","high"]}},
+  {id:13, cat:"jobs", ic:"🛠️", daysLeft:20, benefit:"₹15,000 toolkit grant + low-interest loan", n:["Artisan & Micro Business Loan (PM Vishwakarma)","கைவினைஞர் & சிறு தொழில் கடன் (விஸ்வகர்மா)","कारीगर एवं सूक्ष्म व्यवसाय ऋण (पीएम विश्वकर्मा)","కళాకారుల వ్యాపార రుణం (పిఎం విశ్వకర్మ)","ಕುಶಲಕರ್ಮಿ ವ್ಯಾಪಾರ ಸಾಲ (ಪಿಎಂ ವಿಶ್ವಕರ್ಮ)","कारागीर व्यवसाय कर्ज (पीएम विश्वकर्मा)","കരകൗശല ബിസിനസ്സ് വായ്പ (വിശ്വകർമ്മ)","کاریگر اور کاروباری قرض (وشوکرما)","কারিগর ও ক্ষুদ্র ব্যবসা ঋণ (বিশ্বকর্মা)","કારીગર અને વ્યવસાય લોન (વિશ્વકર્મા)"], docs:["Identity Proof","Job/Artisan ID","Bank Passbook","Ration Card"], url:"https://pmvishwakarma.gov.in", kw:["artisan","vishwakarma","loan","business","toolkit","carpenter","tailor","கைவினைஞர்","கடன்","कारीगर","विश्वकर्मा","کاریگر","কারিগর","કારીગર"], tags:{roles:["youth","worker"], needs:["land"], income:["bpl","low","high"]}},
+  {id:14, cat:"women", ic:"👧", daysLeft:22, benefit:"High-interest girl child education & savings fund", n:["Girl Child Savings (Sukanya Samriddhi)","பெண் குழந்தை சேமிப்பு (சுகன்யா சம்ரித்தி)","बालिका शिक्षा एवं बचत (सुकन्या समृद्धि)","బాలికల పొదుపు పథకం (సుకన్య సమృద్ధి)","ಹೆಣ್ಣು ಮಕ್ಕಳ ಉಳಿತಾಯ (ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ)","मुलींसाठी बचत योजना (सुकन्या समृद्धी)","പെൺകുട്ടികളുടെ സമ്പാദ്യം (സുകന്യ സമൃദ്ധി)","لڑکیوں کی تعلیم و بچت (سکنیا سمردھی)","কন্যাসন্তান শিক্ষা ও সঞ্চয় (সুকন্যা সমৃদ্ধি)","દીકરી શિક્ષણ અને બચત (સુકન્યા સમૃદ્ધિ)"], docs:["Identity Proof","Age Proof","Residence Certificate","Bank Passbook"], url:"https://www.nsiindia.gov.in", kw:["girl","daughter","sukanya","samriddhi","savings","பெண் குழந்தை","சுகன்யா","सुकन्या","बालिका","لڑکی","কন্যা","દીકરી"], tags:{roles:["girlchild","woman"], needs:["edu"], income:["bpl","low","high"]}}
+];
+
+const WIZ_OPTS = {
+  roles: [
+    {k:"student", ic:"👨‍🎓", l:["Student","மாணவர்","छात्र","విద్యార్థి","ವಿದ್ಯಾರ್ಥಿ","विद्यार्थी","വിദ്യാർത്ഥി","طالب علم","শিক্ষার্থী","વિદ્યાર્થી"]},
+    {k:"farmer", ic:"🌾", l:["Farmer","விவசாயி","किसान","రైతు","ರೈತ","शेतकरी","കർഷകൻ","کسان","কৃষক","ખેડૂત"]},
+    {k:"elderly", ic:"👴", l:["Senior 60+","முதியோர் 60+","वरिष्ठ 60+","వృద్ధులు 60+","ಹಿರಿಯರು 60+","ज्येष्ठ 60+","മുതിർന്നവർ 60+","بزرگ 60+","প্রবীণ ৬০+","વડીલ 60+"]},
+    {k:"woman", ic:"👩", l:["Woman / Widow","மகளிர் / விதவை","महिला / विधवा","మహిళ / వితంతు","ಮಹಿಳೆ / ವಿಧವೆ","महिला / विधवा","വനിത / വിധവ","خاتون / بیوہ","নারী / বিধবা","મહિલા / વિધવા"]},
+    {k:"pregnant", ic:"🤰", l:["Pregnant Mother","கர்ப்பிணித் தாய்","गर्भवती माता","గర్భిణీ తల్లి","ಗರ್ಭಿಣಿ ತಾಯಿ","गर्भवती माता","ഗർഭിണിയായ അമ്മ","حاملہ ماں","গর্ভবতী মা","ગર્ભવતી માતા"]},
+    {k:"disabled", ic:"♿", l:["Disability","மாற்றுத்திறனாளி","दिव्यांग","దివ్యాంగులు","ವಿಕಲಚೇತನರು","दिव्यांग","ഭിന്നശേഷി","معذور","প্রতিবন্ধী","દિવ્યાંગ"]},
+    {k:"youth", ic:"🛠️", l:["Youth / Artisan","இளைஞர் / கைவினைஞர்","युवा / कारीगर","యువత / కళాకారుడు","ಯುವಕರು / ಕುಶಲಕರ್ಮಿ","युवा / कारागीर","യുവാവ് / കരകൗശല","نوجوان / کاریگر","যুবক / কারিগর","યુવા / કારીગર"]},
+    {k:"girlchild", ic:"👧", l:["Girl Child Family","பெண் குழந்தை குடும்பம்","बालिका परिवार","బాలిక కుటుంబం","ಹೆಣ್ಣು ಮಗುವಿನ ಕುಟುಂಬ","मुलगी असलेले कुटुंब","പെൺകുട്ടിയുള്ള കുടുംബം","بیٹی والا خاندان","কন্যাসন্তান পরিবার","દીકરી ધરાવતો પરિવાર"]},
+    {k:"worker", ic:"⛏️", l:["Rural Worker","கிராமப்புற தொழிலாளி","ग्रामीण श्रमिक","గ్రామీణ కార్మికుడు","ಗ್ರಾಮೀಣ ಕಾರ್ಮಿಕ","ग्रामीण कामगार","ഗ്രാമീണ തൊഴിലാളി","دیہی مزدور","গ্রামীণ শ্রমিক","ગ્રામીણ કામદાર"]},
+    {k:"lowinc", ic:"👨‍👩‍👧", l:["Low-Income Family","குறைந்த வருமான குடும்பம்","कम आय परिवार","తక్కువ ఆదాయ కుటుంబం","ಕಡಿಮೆ ಆದಾಯ ಕುಟುಂಬ","कमी उत्पन्न कुटुंब","കുറഞ്ഞ വരുമാന കുടുംബം","کم آمدنی والا خاندان","নিম্ন আয়ের পরিবার","ઓછી આવક પરિવાર"]}
+  ],
+  income: [
+    {k:"bpl", ic:"🪙", l:["Below ₹1 Lakh","₹1 லட்சத்திற்குக் கீழ்","₹1 लाख से कम","₹1 లక్ష లోపు","₹1 ಲಕ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ","₹1 लाखापेक्षा कमी","₹1 ലക്ഷത്തിന് താഴെ","₹1 لاکھ سے کم","₹১ লক্ষের কম","₹1 લાખથી ઓછી"]},
+    {k:"low", ic:"💵", l:["₹1 – 2.5 Lakh","₹1 – 2.5 லட்சம்","₹1 – 2.5 लाख","₹1 – 2.5 లక్షలు","₹1 – 2.5 ಲಕ್ಷ","₹1 – 2.5 लाख","₹1 – 2.5 ലക്ഷം","₹1 – 2.5 لاکھ","₹১ – ২.৫ লক্ষ","₹1 – 2.5 લાખ"]},
+    {k:"high", ic:"🏦", l:["Above ₹2.5 Lakh","₹2.5 லட்சத்திற்கு மேல்","₹2.5 लाख से अधिक","₹2.5 లక్షలకు పైగా","₹2.5 ಲಕ್ಷಕ್ಕಿಂತ ಹೆಚ್ಚು","₹2.5 लाखापेक्षा जास्त","₹2.5 ലക്ഷത്തിന് മുകളിൽ","₹2.5 لاکھ سے زیادہ","₹২.৫ লক্ষের বেশি","₹2.5 લાખથી વધુ"]}
+  ],
+  needs: [
+    {k:"nohouse", ic:"🏚️", l:["No Pucca House","வீடு இல்லை / குடிசை","कच्चा घर / घर नहीं","ఇల్లు లేదు","ಮನೆ ಇಲ್ಲ","घर नाही","വീടില്ല","گھر نہیں","বাড়ি নেই","ઘર નથી"]},
+    {k:"land", ic:"🌱", l:["Own Farming Land","விவசாய நிலம் உள்ளது","कृषि भूमि है","వ్యవసాయ భూమి ఉంది","ಕೃಷಿ ಭೂಮಿ ಇದೆ","शेतजमीन आहे","കൃഷിഭൂമിയുണ്ട്","زرعی زمین ہے","কৃষি জমি আছে","ખેતીની જમીન છે"]},
+    {k:"health", ic:"🏥", l:["Medical Support","மருத்துவ உதவி","चिकित्सा सहायता","వైద్య సహాయం","ವೈದ್ಯಕೀಯ ನೆರವು","वैद्यकीय मदत","ചികിത്സാ സഹായം","طبی امداد","চিকিৎসা সহায়তা","તબીબી સહાય"]},
+    {k:"edu", ic:"🎓", l:["Education / Skills","கல்வி / திறன்","शिक्षा / कौशल","విద్య / నైపుణ్యం","ಶಿಕ್ಷಣ / ಕೌಶಲ್ಯ","शिक्षण / कौशल्य","വിദ്യാഭ്യാസം / നൈപുണ്യം","تعلیم / ہنر","শিক্ষা / দক্ষতা","શિક્ષણ / કૌશલ્ય"]},
+    {k:"lpg", ic:"🔥", l:["Need LPG Gas","சமையல் எரிவாயு தேவை","एलपीजी गैस चाहिए","ఎల్‌పిజి గ్యాస్ కావాలి","ಎಲ್‌ಪಿಜಿ ಗ್ಯಾಸ್ ಬೇಕು","एलपीजी गॅस हवा","എൽപിജി ഗ്യാസ് വേണം","ایل پی جی گیس چاہیے","এলপিজি গ্যাস প্রয়োজন","એલપીજી ગેસ જોઈએ"]},
+    {k:"crop", ic:"⛈️", l:["Crop / Flood Risk","பயிர் / வெள்ள அபாயம்","फसल / बाढ़ जोखिम","పంట / వరద ప్రమాదం","ಬೆಳೆ / ಪ್ರವಾಹ ಅಪಾಯ","पीक / पूर धोका","വിള / പ്രളയ ഭീഷണി","فصل / سیلاب کا خطرہ","ফসল / বন্যার ঝুঁকি","પાક / પૂરનું જોખમ"]}
+  ]
+};
+
+const REJ_CHECKS = [
+  {k:"aadhaar", l:["Bank Account linked with Aadhaar (DBT enabled)","ஆதார் வங்கிக் கணக்குடன் இணைக்கப்பட்டுள்ளது (DBT)","बैंक खाता आधार से लिंक है (DBT)","బ్యాంక్ ఖాతా ఆధార్‌తో లింక్ అయింది (DBT)","ಬ್ಯಾಂಕ್ ಖಾತೆ ಆಧಾರ್ ಲಿಂಕ್ ಆಗಿದೆ (DBT)","बँक खाते आधारशी जोडलेले आहे (DBT)","ബാങ്ക് അക്കൗണ്ട് ആധാറുമായി ബന്ധിപ്പിച്ചിരിക്കുന്നു","بینک اکاؤنٹ آدھار سے منسلک ہے","ব্যাংক অ্যাকাউন্ট আধারের সাথে লিঙ্ক করা আছে","બેંક ખાતું આધાર સાથે લિંક છે"]},
+  {k:"name", l:["Name matches exactly on Aadhaar, Bank & Certificates","ஆதார், வங்கி & சான்றிதழ்களில் பெயர் சரியாக உள்ளது","आधार, बैंक व प्रमाणपत्रों में नाम समान है","ఆధార్, బ్యాంక్ & పత్రాల్లో పేరు ఒకేలా ఉంది","ಆಧಾರ್, ಬ್ಯಾಂಕ್ & ದಾಖಲೆಗಳಲ್ಲಿ ಹೆಸರು ಒಂದೇ ಇದೆ","आधार, बँक व दाखल्यांवर नाव सारखे आहे","ആധാർ, ബാങ്ക്, രേഖകളിൽ പേര് ഒന്നുതന്നെ","آدھار، بینک اور سرٹیفکیٹ میں نام ایک ہے","আধার, ব্যাংক ও শংসাপত্রে নাম একই আছে","આધાર, બેંક અને પ્રમાણપત્રમાં નામ સરખું છે"]},
+  {k:"valid", l:["Income / Community Certificate is less than 1 year old","வருமான / வகுப்புச் சான்றிதழ் 1 ஆண்டிற்குள் உள்ளது","आय/जाति प्रमाणपत्र 1 वर्ष से कम पुराना है","ఆదాయ/కులం సర్టిఫికెట్ 1 సంవత్సరం లోపు ఉంది","ಆದಾಯ/ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ 1 ವರ್ಷದೊಳಗಿದೆ","उत्पन्न/जात दाखला 1 वर्षाच्या आतील आहे","വരുമാന/സമുദായ സർട്ടിഫിക്കറ്റ് 1 വർഷത്തിനുള്ളിലാണ്","آمدنی/کمیونٹی سرٹیفکیٹ 1 سال سے کم پرانا ہے","আয়/জাতিগত শংসাপত্র ১ বছরের কম পুরনো","આવક/જાતિનો દાખલો 1 વર્ષથી ઓછો જૂનો છે"]},
+  {k:"clear", l:["All document photos/scans are clear & readable","அனைத்து ஆவண நகல்களும் தெளிவாக உள்ளன","सभी दस्तावेज़ फोटो/स्कैन स्पष्ट हैं","అన్ని పత్రాల ఫోటోలు స్పష్టంగా ఉన్నాయి","ಎಲ್ಲಾ ದಾಖಲೆ ಫೋಟೋಗಳು ಸ್ಪಷ್ಟವಾಗಿವೆ","सर्व कागदपत्रे स्पष्ट आहेत","എല്ലാ രേഖകളും വ്യക്തമാണ്","تمام دستاویزات کی تصاویر واضح ہیں","সব নথির ছবি স্পষ্ট ও পাঠযোগ্য","બધા દસ્તાવેજોના ફોટા સ્પષ્ટ છે"]},
+  {k:"limit", l:["Family meets the scheme's income & age limit","குடும்பம் திட்ட வருமான & வயது வரம்பிற்குள் உள்ளது","परिवार योजना की आय व आयु सीमा में है","కుటుంబం ఆదాయం & వయస్సు పరిమితిలో ఉంది","ಕುಟುಂಬವು ಆದಾಯ ಮತ್ತು ವಯಸ್ಸಿನ ಮಿತಿಯಲ್ಲಿದೆ","कुटुंब उत्पन्न व वयाच्या मर्यादेत आहे","കുടുംബം വരുമാന-പ്രായ പരിധിയിലാണ്","خاندان آمدنی اور عمر کی حد کے اندر ہے","পরিবার আয় ও বয়সের সীমার মধ্যে আছে","પરિવાર આવક અને ઉંમરની મર્યાદામાં છે"]}
+];
+
+const REJ_REASONS = [
+  {k:"expired", l:["Missing or Invalid / Expired Certificate","இல்லாத அல்லது காலாவதியான சான்றிதழ்","गायब या समाप्त प्रमाणपत्र","లేని లేదా గడువు ముగిసిన సర్టిఫికెట్","ಇಲ್ಲದ ಅಥವಾ ಅವಧಿ ಮುಗಿದ ಪ್ರಮಾಣಪತ್ರ","गहाळ किंवा मुदत संपलेला दाखला","ഇല്ലാത്ത അല്ലെങ്കിൽ കാലഹരണപ്പെട്ട രേഖ","غائب یا معیاد ختم سرٹیفکیٹ","অনুপস্থিত বা মেয়াদোত্তীর্ণ শংসাপত্র","ગાયબ અથવા સમાપ્ત થયેલ પ્રમાણપત્ર"], fix:"1. Visit nearest e-Sevai centre to apply for a fresh valid certificate.\n2. Once issued (3–5 days), upload the new certificate number.\n3. Re-submit your application with the old reference number."},
+  {k:"mismatch", l:["Name or Date of Birth Mismatch","பெயர் அல்லது பிறந்த தேதி பொருந்தவில்லை","नाम या जन्मतिथि मेल नहीं खाती","పేరు లేదా పుట్టిన తేదీ సరిపోలలేదు","ಹೆಸರು ಅಥವಾ ಜನ್ಮ ದಿನಾಂಕ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ","नाव किंवा जन्मतारीख जुळत नाही","പേരോ ജനനത്തീയതിയോ പൊരുത്തപ്പെടുന്നില്ല","نام یا تاریخ پیدائش مماثل نہیں","নাম বা জন্মতারিখ মেলেনি","નામ અથવા જન્મતારીખ મેળ ખાતી નથી"], fix:"1. Compare spelling on Aadhaar, Bank Passbook, and Ration Card.\n2. Update Aadhaar at e-Sevai or Post Office to match.\n3. Re-apply after update confirmation SMS."},
+  {k:"dbt", l:["Bank Account / IFSC / Aadhaar DBT Failure","வங்கி கணக்கு / IFSC / ஆதார் DBT தோல்வி","बैंक खाता / IFSC / आधार DBT विफलता","బ్యాంక్ ఖాతా / IFSC / ఆధార్ DBT విఫలం","ಬ್ಯಾಂಕ್ ಖಾತೆ / IFSC / ಆಧಾರ್ DBT ವಿಫಲ","बँक खाते / IFSC / आधार DBT अयशस्वी","ബാങ്ക് അക്കൗണ്ട് / IFSC / ആധാർ DBT പരാജയം","بینک اکاؤنٹ / IFSC / آدھار DBT ناکامی","ব্যাংক অ্যাকাউন্ট / IFSC / আধার DBT ব্যর্থ","બેંક ખાતું / IFSC / આધાર DBT નિષ્ફળ"], fix:"1. Visit your bank branch with Aadhaar & Passbook.\n2. Submit the NPCI / Aadhaar DBT Seeding consent form.\n3. Wait 48 hours, verify DBT status, and re-submit."},
+  {k:"limit", l:["Income Limit or Eligibility Verification Issue","வருமான வரம்பு அல்லது தகுதிச் சிக்கல்","आय सीमा या पात्रता सत्यापन समस्या","ఆదాయ పరిమితి లేదా అర్హత సమస్య","ಆದಾಯ ಮಿತಿ ಅಥವಾ ಅರ್ಹತೆ ಸಮಸ್ಯೆ","उत्पन्न मर्यादा किंवा पात्रता समस्या","വരുമാന പരിധി അല്ലെങ്കിൽ യോഗ്യതാ പ്രശ്നം","آمدنی کی حد یا اہلیت کا مسئلہ","আয়ের সীমা বা যোগ্যতার সমস্যা","આવક મર્યાદા અથવા પાત્રતાની સમસ્યા"], fix:"1. Verify your latest Income Certificate matches scheme limits.\n2. Use our AI Scheme Finder to find other schemes your family qualifies for immediately."},
+  {k:"blurry", l:["Unclear / Blurry Uploaded Document","தெளிவில்லாத / மங்கலான ஆவணம்","अस्पष्ट / धुंधला अपलोड दस्तावेज़","అస్పష్టమైన అప్‌లోడ్ పత్రం","ಅಸ್ಪಷ್ಟ ಅಪ್‌ಲೋಡ್ ದಾಖಲೆ","अस्पष्ट अपलोड केलेले कागदपत्र","വ്യക്തമല്ലാത്ത രേഖ","غیر واضح / دھندلی دستاویز","অস্পষ্ট আপলোড করা নথি","અસ્પષ્ટ અપલોડ કરેલ દસ્તાવેજ"], fix:"1. Scan original certificates in bright daylight (no shadows or blur).\n2. Ensure file size is under 200KB PDF/JPG at e-Sevai centre.\n3. Re-upload and re-submit."}
+];
+
+const KW = {
+  elig:["eligib","தகுதி","पात्रता","అర్హత","ಅರ್ಹತೆ","യോഗ്യത","اہلیت","যোগ্যতা","પાત્રતા"],
+  docs:["document","certificate","ஆவண","சான்று","दस्तावेज","कागदपत्र","పత్ర","ದಾಖಲೆ","രേഖ","دستاویز","নথি","દસ્તાવેજ"],
+  apply:["apply","how to","விண்ணப்","आवेदन","अर्ज","దరఖాస్తు","ಅರ್ಜಿ","അപേക്ഷ","درخواست","আবেদন","અરજી"],
+  status:["status","track","நிலை","स्थिति","स्थिती","స్థితి","ಸ್ಥಿತಿ","നില","ٹریک","স্ট্যাটাস","સ્થિતિ"]
+};
+
+const T = k => { const v = UI[k]; return v ? (v[li] || v[0]) : k; };
+const dn = d => (DN[d] || [d])[li] || d;
+const nm = s => s.n[li] || s.n[0];
+const L = k => T(k).split("|");
+const has = (q, a) => a.some(w => q.includes(w));
+const pct = (s, have) => Math.round(s.docs.filter(d => have.includes(d)).length / s.docs.length * 100);
+
+/* =========================================================
+   UNIVERSAL NAVIGATION & ← BACK STACK
+   ========================================================= */
+function navigate(page, push = true) {
+  if (!PAGES.includes(page)) page = "dash";
+  if (push && currentPage !== page) {
+    navStack.push(currentPage);
+    if (navStack.length > 30) navStack.shift();
+  }
+  currentPage = page;
+  if (location.hash.slice(1) !== page) {
+    history.replaceState(null, "", "#" + page);
+  }
+  PAGES.forEach(x => $(x).classList.toggle("on", x === page));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.p === page));
+  $("headerBackBtn").style.display = page === "dash" ? "none" : "inline-flex";
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  if ($("dlg").open) { $("dlg").close(); return; }
+  if (navStack.length > 0) {
+    const prev = navStack.pop();
+    navigate(prev, false);
+  } else {
+    navigate("dash", false);
+  }
+}
+
+/* =========================================================
+   THEME & LANGUAGE ENGINE
+   ========================================================= */
+function applyTheme() {
+  const saved = store.get("theme", null);
+  const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const th = saved || (sysDark ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", th);
+  $("themeBtn").textContent = th === "dark" ? "☀️" : "🌙";
+}
+$("themeBtn").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  store.set("theme", cur === "dark" ? "light" : "dark");
+  applyTheme();
+};
+
+function applyLang() {
+  document.documentElement.lang = LANG_CODES[li];
+  document.documentElement.dir = li === 7 ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = T(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = T(e.dataset.i18nPh));
+
+  $("nav").replaceChildren(...PAGES.map(p => {
+    const a = el("a", PAGE_ICONS[p] + " " + T(p));
+    a.href = "#" + p;
+    a.dataset.p = p;
+    a.onclick = e => { e.preventDefault(); navigate(p); };
+    return a;
+  }));
+
+  $("schemeDatalist").replaceChildren(...S.map(s => { const o = document.createElement("option"); o.value = nm(s); return o; }));
+  $("appStatus").replaceChildren(...L("journeyStages").map((s, i) => { const o = el("option", s); o.value = i; return o; }));
+  $("helpSteps").replaceChildren(...L("steps").map(s => el("li", s)));
+  $("voiceStatusPill").textContent = T("voiceReady");
+
+  renderSlider();
+  renderDashboard();
+  renderFinderWizard();
+  renderCatChips();
+  renderSchemes();
+  renderDocs();
+  renderTracker();
+  renderAlertsPage();
+  renderRejector();
+  renderSavedPage();
+  renderChatChips();
+  renderVoiceChips();
+  navigate(currentPage, false);
+  if (!$("chatLog").children.length) addMsg(T("welcome"), "bot");
+}
+
+/* =========================================================
+   UNIFIED COMMON DASHBOARD (HERO, KPIs, 10-TILE COMMAND CENTER)
+   ========================================================= */
+function renderSlider() {
+  const sl = [
+    ["🌿", T("s1t"), T("s1d"), "schemes"],
+    ["📄", T("docs"), T("s2d"), "docs"],
+    ["🤖", T("bot"), T("s3d"), "bot"],
+    ["🚀", T("appsH"), T("s4d"), "tracker"]
+  ];
+  const [ic, t, d, p] = sl[slide];
+  const box = $("slider");
+  box.replaceChildren();
+  const prev = el("button", "‹", "sl-nav"); prev.style.left = "12px"; prev.onclick = () => goSlide(slide - 1);
+  const next = el("button", "›", "sl-nav"); next.style.right = "12px"; next.onclick = () => goSlide(slide + 1);
+  const b = el("button", T("go") + " →"); b.onclick = () => navigate(p);
+  const dots = el("div", null, "dots");
+  sl.forEach((_, i) => {
+    const x = document.createElement("i");
+    if (i === slide) x.className = "on";
+    x.onclick = () => goSlide(i);
+    dots.appendChild(x);
+  });
+  box.append(prev, el("div", ic, "big"), el("h1", t), el("p", d), b, next, dots);
+}
+function goSlide(i) { slide = (i + 4) % 4; renderSlider(); restartSlider(); }
+function restartSlider() { clearInterval(timer); timer = setInterval(() => { slide = (slide + 1) % 4; renderSlider(); }, 7000); }
+
+function renderDashboard() {
+  const saved = store.get("saved", []);
+  const apps = store.get("apps", []);
+  const have = store.get("myDocs", []);
+  const alerts = getMissedAlerts();
+  const docPct = Math.round(have.length / Object.keys(DN).length * 100);
+
+  $("hdrAlertCount").textContent = alerts.length;
+
+  // 5 Live KPI Cards
+  const kpis = [
+    ["📋", S.length, T("schemes"), "schemes"],
+    ["⭐", saved.length, T("savedH"), "saved"],
+    ["🚀", apps.length, T("tracker"), "tracker"],
+    ["⏰", alerts.length, T("alertsH"), "alerts"],
+    ["📄", docPct + "%", T("docs"), "docs"]
+  ];
+  $("dashKpis").replaceChildren(...kpis.map(([ic, num, lbl, target]) => {
+    const c = el("div", null, "kpi-card");
+    c.onclick = () => navigate(target);
+    const tx = el("div");
+    tx.append(el("div", num, "kpi-num"), el("div", lbl, "kpi-lbl"));
+    c.append(el("div", ic, "kpi-ic"), tx);
+    return c;
+  }));
+
+  // Urgent Missed Benefit Alert Strip
+  const strip = $("dashAlertStrip");
+  strip.replaceChildren();
+  if (alerts.length) {
+    const top = alerts[0];
+    const bar = el("div", null, "alert-strip");
+    const info = el("div");
+    info.append(
+      el("span", "⚠️ " + top.s.daysLeft + " " + T("daysLeft"), "badge danger"),
+      el("strong", " " + top.s.ic + " " + nm(top.s) + " — " + top.reason)
+    );
+    const btns = el("div");
+    btns.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+    const b1 = el("button", T("view"), "sm"); b1.onclick = () => details(top.s.id);
+    const b2 = el("button", T("alertsH") + " (" + alerts.length + ")", "accent sm"); b2.onclick = () => navigate("alerts");
+    btns.append(b1, b2);
+    bar.append(info, btns);
+    strip.appendChild(bar);
+  }
+
+  // 10-Card "All Features Command Center" Grid
+  const tiles = [
+    ["🧭", T("finder"), T("q1"), "finder", "AI"],
+    ["📋", T("schemes"), S.length + " " + T("schemes"), "schemes", ""],
+    ["📄", T("docs"), docPct + "% " + T("ready"), "docs", ""],
+    ["🚀", T("appsH"), apps.length + " Active", "tracker", "5-Stage"],
+    ["⏰", T("alertsH"), alerts.length + " " + T("alerts"), "alerts", alerts.length ? "Urgent" : ""],
+    ["🛡️", T("rejector"), T("preCheckTab"), "rejector", "Guard"],
+    ["🤖", T("bot"), T("s3d"), "bot", "Voice"],
+    ["⭐", T("savedH"), saved.length + " " + T("saved"), "saved", ""],
+    ["📍", T("help"), T("centre"), "help", ""],
+    ["ℹ️", T("about"), "Makkal Sevai", "about", ""]
+  ];
+  $("cmdGrid").replaceChildren(...tiles.map(([ic, title, desc, target, tag]) => {
+    const c = el("button", null, "cmd-tile");
+    c.type = "button";
+    c.onclick = () => navigate(target);
+    const top = el("div", null, "cmd-tile-top");
+    top.append(el("span", ic, "cmd-ic"));
+    if (tag) top.append(el("span", tag, "badge" + (tag === "Urgent" ? " danger" : "")));
+    c.append(top, el("div", title, "cmd-t"), el("div", desc, "cmd-d"));
+    return c;
+  }));
+
+  // Preserved Inline Dashboard Previews
+  const savedSchemes = saved.map(id => S.find(s => s.id === id)).filter(Boolean);
+  $("dashSavedPreview").replaceChildren(...(savedSchemes.length ? savedSchemes.slice(0, 3).map(s => schemeCard(s)) : [el("p", T("none"))]));
+  const r = ranked().filter(x => !saved.includes(x.s.id)).slice(0, 3);
+  $("dashRecoPreview").replaceChildren(...(r.length ? r.map(x => schemeCard(x.s)) : [el("p", T("none"))]));
+
+  const appPrev = $("dashAppsPreview");
+  appPrev.replaceChildren();
+  if (!apps.length) {
+    appPrev.append(el("p", T("none")));
+    const b = el("button", T("tracker") + " →", "sm"); b.style.marginTop = "10px"; b.onclick = () => navigate("tracker");
+    appPrev.appendChild(b);
+  } else {
+    const stages = L("journeyStages");
+    apps.slice(0, 2).forEach(a => {
+      const d = el("div", null, "item");
+      d.append(el("strong", a.name + " (" + a.num + ") "), el("span", stages[a.s] || stages[0], "badge"));
+      appPrev.appendChild(d);
+    });
+    const b = el("button", T("appsH") + " →", "sm"); b.style.marginTop = "8px"; b.onclick = () => navigate("tracker");
+    appPrev.appendChild(b);
+  }
+}
+
+/* =========================================================
+   SCHEMES, DETAILS MODAL (WITH ← BACK) & SEARCH HISTORY
+   ========================================================= */
+function logSearchHistory(q, schemeId) {
+  let hist = store.get("searchHistory", []);
+  const cleanQ = (q || "").trim().toLowerCase();
+  if (cleanQ && hist[0] && hist[0].q === cleanQ) return;
+  hist.unshift({ q: cleanQ, id: schemeId != null ? schemeId : null, ts: Date.now() });
+  store.set("searchHistory", hist.slice(0, 12));
+}
+
+function schemeCard(s, extraBadges = []) {
+  const have = store.get("myDocs", []);
+  const saved = store.get("saved", []).includes(s.id);
+  const p = pct(s, have);
+  const c = el("div", null, "card");
+
+  const head = el("div");
+  head.style.cssText = "display:flex;justify-content:space-between;align-items:flex-start;gap:8px";
+  head.append(el("h3", s.ic + " " + nm(s)), el("span", "⏳ " + s.daysLeft + " " + T("daysLeft"), "badge warn"));
+
+  const ben = el("p", "💰 " + s.benefit);
+  ben.style.cssText = "font-size:15px;font-weight:700;color:var(--muted);margin-bottom:6px";
+
+  const bar = el("div", null, "bar");
+  const fill = document.createElement("i"); fill.style.width = p + "%"; bar.appendChild(fill);
+
+  const acts = el("div", null, "card-actions");
+  const v = el("button", T("view"), "sm"); v.onclick = () => details(s.id);
+  const sv = el("button", saved ? T("savedBadge") : T("save"), saved ? "ghost sm" : "sm");
+  sv.onclick = () => {
+    let a = store.get("saved", []);
+    a = a.includes(s.id) ? a.filter(x => x !== s.id) : [...a, s.id];
+    store.set("saved", a);
+    renderSchemes(); renderSavedPage(); renderDashboard();
+  };
+  const trk = el("button", T("startTracking"), "ghost sm");
+  trk.onclick = () => quickTrackScheme(s);
+  acts.append(v, sv, trk);
+
+  if (extraBadges.length) {
+    const bRow = el("div");
+    bRow.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px";
+    extraBadges.forEach(([txt, cls]) => bRow.appendChild(el("span", txt, "badge " + (cls || ""))));
+    c.appendChild(bRow);
+  }
+  c.append(head, ben, bar, el("p", p + "% " + T("ready")), acts);
+  return c;
+}
+
+function renderCatChips() {
+  $("catChips").replaceChildren(...CATS.map(c => {
+    const b = el("button", c.l[li] || c.l[0], "chip");
+    b.type = "button";
+    if (activeCat === c.k) { b.style.background = "var(--pri)"; b.style.color = "var(--on)"; }
+    b.onclick = () => { activeCat = c.k; renderCatChips(); renderSchemes(); };
+    return b;
+  }));
+}
+
+function renderSchemes() {
+  const q = $("search").value.toLowerCase().trim();
+  const list = S.filter(s =>
+    (activeCat === "all" || s.cat === activeCat) &&
+    (!q || (s.n.join(" ") + " " + s.kw.join(" ")).toLowerCase().includes(q))
+  );
+  $("schemeCards").replaceChildren(...(list.length ? list.map(s => schemeCard(s)) : [el("p", T("none"))]));
+}
+
+function renderSavedPage() {
+  const saved = store.get("saved", []);
+  const savedSchemes = saved.map(id => S.find(s => s.id === id)).filter(Boolean);
+  $("mySchemes").replaceChildren(...(savedSchemes.length ? savedSchemes.map(s => schemeCard(s)) : [el("p", T("none"))]));
+  const r = ranked().filter(x => !saved.includes(x.s.id)).slice(0, 4);
+  $("myReco").replaceChildren(...(r.length ? r.map(x => schemeCard(x.s)) : [el("p", T("none"))]));
+}
+
+function details(id) {
+  const s = S.find(x => x.id === id);
+  if (!s) return;
+  logSearchHistory("", s.id);
+  const d = $("dlg"), have = store.get("myDocs", []);
+  const saved = store.get("saved", []).includes(s.id);
+
+  const topBack = el("button", "← " + T("back"), "back-btn sm");
+  topBack.style.marginBottom = "12px";
+  topBack.onclick = () => d.close();
+
+  const pills = el("div");
+  pills.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px";
+  pills.append(el("span", "💰 " + s.benefit, "badge ok"), el("span", "⏳ " + s.daysLeft + " " + T("daysLeft"), "badge warn"));
+
+  const ul = el("ul");
+  s.docs.forEach(x => ul.appendChild(el("li", (have.includes(x) ? "✅ " : "⬜ ") + dn(x))));
+  const ol = el("ol");
+  L("steps").forEach(x => ol.appendChild(el("li", x)));
+
+  const a = el("a"); a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+  a.appendChild(el("button", T("open") + " ↗", "sm"));
+
+  const riskBtn = el("button", "🛡️ " + T("rejector"), "accent sm");
+  riskBtn.onclick = () => { d.close(); $("rejSchemeSelect").value = s.id; navigate("rejector"); switchRejectorTab("precheck"); };
+
+  const svBtn = el("button", saved ? T("savedBadge") : T("save"), saved ? "ghost sm" : "sm");
+  svBtn.onclick = () => {
+    let arr = store.get("saved", []);
+    arr = arr.includes(s.id) ? arr.filter(x => x !== s.id) : [...arr, s.id];
+    store.set("saved", arr);
+    d.close(); renderSchemes(); renderSavedPage(); renderDashboard(); details(s.id);
+  };
+
+  const botBack = el("button", "← " + T("back"), "back-btn sm");
+  botBack.onclick = () => d.close();
+
+  const foot = el("div");
+  foot.style.cssText = "margin-top:16px;display:flex;flex-wrap:wrap;gap:8px";
+  foot.append(a, riskBtn, svBtn, botBack);
+
+  d.replaceChildren(topBack, el("h2", s.ic + " " + nm(s)), pills, el("h3", T("reqdocs")), ul, el("h3", T("stepsH")), ol, foot);
+  d.showModal();
+  renderDashboard();
+  renderAlertsPage();
+}
+
+/* =========================================================
+   DOCUMENTS MATCHER (WITH ← BACK BETWEEN RESULTS & CHECKLIST)
+   ========================================================= */
+let docsShowingResults = false;
+function renderDocs() {
+  const have = store.get("myDocs", []);
+  $("docOpts").replaceChildren(...Object.keys(DN).map(k => {
+    const l = el("label"), c = document.createElement("input");
+    c.type = "checkbox"; c.dataset.k = k; c.checked = have.includes(k);
+    c.onchange = () => {
+      store.set("myDocs", [...document.querySelectorAll("#docOpts input:checked")].map(i => i.dataset.k));
+      renderSchemes(); renderSavedPage(); renderDashboard();
+    };
+    l.append(c, el("span", dn(k)));
+    return l;
+  }));
+}
+function ranked() {
+  const have = store.get("myDocs", []);
+  return S.map(s => ({
+    s,
+    m: s.docs.filter(d => have.includes(d)),
+    x: s.docs.filter(d => !have.includes(d))
+  })).filter(r => r.m.length).sort((a, b) => b.m.length / b.s.docs.length - a.m.length / a.s.docs.length);
+}
+function showDocsResults() {
+  const box = $("recs");
+  box.replaceChildren();
+  const r = ranked();
+  if (!r.length) { toast(T("pick")); return; }
+  docsShowingResults = true;
+  $("docsChecklistPanel").style.display = "none";
+  $("docsResultsPanel").style.display = "block";
+  r.forEach(({ s, m, x }) => {
+    const p = Math.round(m.length / s.docs.length * 100);
+    const d = el("div", null, "item");
+    const bar = el("div", null, "bar");
+    const fill = document.createElement("i"); fill.style.width = p + "%"; bar.appendChild(fill);
+    const v = el("button", T("view"), "sm"); v.onclick = () => details(s.id);
+    d.append(el("strong", s.ic + " " + nm(s) + " — " + p + "% " + T("ready")), bar, el("p", T("need") + ": " + (x.map(dn).join(", ") || "—")), v);
+    box.appendChild(d);
+  });
+}
+function showDocsChecklist() {
+  docsShowingResults = false;
+  $("docsChecklistPanel").style.display = "block";
+  $("docsResultsPanel").style.display = "none";
+}
+function docsBack() {
+  if (docsShowingResults) showDocsChecklist();
+  else goBack();
+}
+
+/* =========================================================
+   AI SITUATION-BASED SCHEME FINDER (3-STEP WIZARD + BACK)
+   ========================================================= */
+let wizStep = 1; // 1, 2, 3, or 4 (Results)
+let wizState = store.get("situationProfile", { roles: [], income: null, needs: [], text: "" });
+
+function finderBack() {
+  if (wizStep > 1) {
+    wizStep--;
+    renderFinderWizard();
+  } else {
+    goBack();
+  }
+}
+
+function renderFinderWizard() {
+  const wBox = $("finderWizardBox");
+  const rBox = $("finderResultsBox");
+
+  if (wizStep === 4) {
+    wBox.style.display = "none";
+    rBox.style.display = "block";
+    renderFinderResults();
+    return;
+  }
+
+  wBox.style.display = "block";
+  rBox.style.display = "none";
+  wBox.replaceChildren();
+
+  // Step Indicator Dots
+  const dots = el("div", null, "wizard-dots");
+  for (let i = 1; i <= 3; i++) dots.appendChild(el("div", null, "wizard-dot" + (i <= wizStep ? " on" : "")));
+  wBox.appendChild(dots);
+
+  if (wizStep === 1) {
+    wBox.appendChild(el("h3", T("q1")));
+    const g = el("div", null, "tap-grid");
+    WIZ_OPTS.roles.forEach(o => {
+      const sel = (wizState.roles || []).includes(o.k);
+      const b = el("button", null, "tap-card" + (sel ? " selected" : ""));
+      b.type = "button";
+      b.append(el("span", o.ic, "ic"), el("span", o.l[li] || o.l[0]));
+      b.onclick = () => {
+        wizState.roles = sel ? wizState.roles.filter(x => x !== o.k) : [...(wizState.roles || []), o.k];
+        store.set("situationProfile", wizState);
+        renderFinderWizard();
+      };
+      g.appendChild(b);
+    });
+    wBox.appendChild(g);
+  } else if (wizStep === 2) {
+    wBox.appendChild(el("h3", T("q2")));
+    const g = el("div", null, "tap-grid");
+    WIZ_OPTS.income.forEach(o => {
+      const sel = wizState.income === o.k;
+      const b = el("button", null, "tap-card" + (sel ? " selected" : ""));
+      b.type = "button";
+      b.append(el("span", o.ic, "ic"), el("span", o.l[li] || o.l[0]));
+      b.onclick = () => {
+        wizState.income = sel ? null : o.k;
+        store.set("situationProfile", wizState);
+        renderFinderWizard();
+      };
+      g.appendChild(b);
+    });
+    wBox.appendChild(g);
+  } else if (wizStep === 3) {
+    wBox.appendChild(el("h3", T("q3")));
+    const g = el("div", null, "tap-grid");
+    WIZ_OPTS.needs.forEach(o => {
+      const sel = (wizState.needs || []).includes(o.k);
+      const b = el("button", null, "tap-card" + (sel ? " selected" : ""));
+      b.type = "button";
+      b.append(el("span", o.ic, "ic"), el("span", o.l[li] || o.l[0]));
+      b.onclick = () => {
+        wizState.needs = sel ? wizState.needs.filter(x => x !== o.k) : [...(wizState.needs || []), o.k];
+        store.set("situationProfile", wizState);
+        renderFinderWizard();
+      };
+      g.appendChild(b);
+    });
+    wBox.appendChild(g);
+
+    const ta = el("textarea", null, "full");
+    ta.rows = 2; ta.value = wizState.text || "";
+    ta.placeholder = T("speakSituation") + "...";
+    ta.oninput = () => { wizState.text = ta.value; store.set("situationProfile", wizState); };
+    const micB = el("button", "🎙 " + T("speakSituation"), "accent sm");
+    micB.type = "button";
+    micB.onclick = () => listenSpeech(txt => { wizState.text = txt; store.set("situationProfile", wizState); renderFinderWizard(); });
+    wBox.append(ta, micB);
+  }
+
+  // Wizard Footer Navigation
+  const foot = el("div");
+  foot.style.cssText = "display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap";
+  const bPrev = el("button", "← " + T("back"), "back-btn");
+  bPrev.type = "button";
+  bPrev.onclick = finderBack;
+  const bNext = el("button", wizStep < 3 ? T("next") : "✨ " + T("findBestBtn"));
+  bNext.type = "button";
+  bNext.onclick = () => { wizStep++; renderFinderWizard(); };
+  foot.append(bPrev, bNext);
+  wBox.appendChild(foot);
+}
+
+function renderFinderResults() {
+  const box = $("finderResultsBox");
+  box.replaceChildren();
+
+  const topBtns = el("div");
+  topBtns.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px";
+  const bQ = el("button", "← " + T("backToQuestions"), "back-btn sm");
+  bQ.onclick = () => { wizStep = 3; renderFinderWizard(); };
+  const bD = el("button", "⊞ " + T("dash"), "ghost sm");
+  bD.onclick = () => navigate("dash");
+  topBtns.append(bQ, bD);
+  box.appendChild(topBtns);
+
+  const txt = (wizState.text || "").toLowerCase();
+  const have = store.get("myDocs", []);
+  const scored = S.map(s => {
+    let score = 25;
+    if ((wizState.roles || []).some(r => s.tags.roles.includes(r))) score += 35;
+    if ((wizState.needs || []).some(n => s.tags.needs.includes(n))) score += 25;
+    if (wizState.income && s.tags.income.includes(wizState.income)) score += 10;
+    if (txt && s.kw.some(k => txt.includes(k))) score += 25;
+    const docP = pct(s, have);
+    score = Math.min(98, score + Math.round(docP * 0.1));
+    return { s, score, docP };
+  }).sort((a, b) => b.score - a.score).slice(0, 4);
+
+  const grid = el("div", null, "cards");
+  scored.forEach(({ s, score, docP }) => {
+    const badges = [
+      [score + "% Match", "ok"],
+      [docP >= 50 ? "High Approval ✅" : "Medium Approval", docP >= 50 ? "ok" : "warn"]
+    ];
+    grid.appendChild(schemeCard(s, badges));
+  });
+  box.appendChild(grid);
+  renderDashboard();
+  renderAlertsPage();
+}
+
+/* =========================================================
+   SMART APPLICATION JOURNEY PREDICTOR (TRACKING BOARD)
+   ========================================================= */
+function quickTrackScheme(s) {
+  const l = store.get("apps", []);
+  const ref = "MS-" + Math.floor(100000 + Math.random() * 900000);
+  l.unshift({ name: nm(s), num: ref, s: 0, date: new Date().toLocaleDateString() });
+  store.set("apps", l);
+  renderTracker(); renderDashboard(); renderAlertsPage();
+  navigate("tracker");
+  toast("✅ " + nm(s) + " (" + ref + ")");
+}
+
+function renderTracker() {
+  const apps = store.get("apps", []);
+  const box = $("trackingList");
+  const stages = L("journeyStages");
+  const nextActs = L("nextActions");
+  box.replaceChildren();
+
+  if (!apps.length) {
+    box.appendChild(el("p", T("none")));
+    const demo = el("button", T("loadDemo"), "ghost sm");
+    demo.style.marginTop = "10px";
+    demo.onclick = () => {
+      store.set("apps", [{ name: nm(S[0]), num: "NSP-2026-44120", s: 2, date: new Date().toLocaleDateString() }]);
+      renderTracker(); renderDashboard();
+    };
+    box.appendChild(demo);
+    return;
+  }
+
+  apps.forEach((a, i) => {
+    const stIdx = Math.min(Math.max(0, a.s || 0), 6);
+    const isRejected = stIdx === 6;
+    const isMoreInfo = stIdx === 5;
+    const isApproved = stIdx === 4;
+    const card = el("div", null, "journey-card");
+
+    const head = el("div");
+    head.style.cssText = "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px";
+    head.append(
+      el("strong", "📄 " + a.name + " · " + T("refNo") + ": " + a.num),
+      el("span", stages[stIdx], "badge " + (isRejected ? "danger" : isMoreInfo ? "warn" : isApproved ? "ok" : ""))
+    );
+
+    // 5-Stage Visual Stepper
+    const stepper = el("div", null, "stepper");
+    for (let st = 0; st < 5; st++) {
+      let cls = "step-node";
+      let lbl = stages[st];
+      if (st === 4 && (isRejected || isMoreInfo)) {
+        cls += isRejected ? " rejected" : " current";
+        lbl = stages[stIdx];
+      } else if (st < Math.min(stIdx, 4) || (st === 4 && isApproved)) {
+        cls += " done";
+      } else if (st === stIdx) {
+        cls += " current";
+      }
+      stepper.appendChild(el("div", (st + 1) + ". " + lbl, cls));
+    }
+
+    const actBox = el("div", null, "next-action-box");
+    actBox.append(el("strong", T("nextActionLabel") + " "), el("span", nextActs[stIdx] || nextActs[0]));
+
+    const ctrl = el("div");
+    ctrl.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px";
+
+    const sel = document.createElement("select"); sel.style.minHeight = "40px";
+    stages.forEach((s, k) => { const o = el("option", s); o.value = k; if (k === stIdx) o.selected = true; sel.appendChild(o); });
+    sel.onchange = () => { const l = store.get("apps", []); l[i].s = +sel.value; store.set("apps", l); renderTracker(); renderDashboard(); };
+    ctrl.appendChild(sel);
+
+    if (stIdx > 0) {
+      const bPrev = el("button", T("prevStage"), "back-btn sm");
+      bPrev.onclick = () => { const l = store.get("apps", []); l[i].s = Math.min(3, stIdx - 1); store.set("apps", l); renderTracker(); renderDashboard(); };
+      ctrl.appendChild(bPrev);
+    }
+    if (stIdx < 4) {
+      const bAdv = el("button", T("advStage"), "sm");
+      bAdv.onclick = () => { const l = store.get("apps", []); l[i].s = stIdx + 1; store.set("apps", l); renderTracker(); renderDashboard(); };
+      ctrl.appendChild(bAdv);
+    }
+    if (isRejected) {
+      const bFix = el("button", "🔧 " + T("fixerTab"), "danger sm");
+      bFix.onclick = () => { activeRejectorApp = a; navigate("rejector"); switchRejectorTab("fixer"); };
+      ctrl.appendChild(bFix);
+    }
+    const del = el("button", T("remove"), "ghost sm");
+    del.onclick = () => { const l = store.get("apps", []); l.splice(i, 1); store.set("apps", l); renderTracker(); renderDashboard(); };
+    ctrl.appendChild(del);
+
+    card.append(head, stepper, actBox, ctrl);
+    box.appendChild(card);
+  });
+}
+
+function addApp() {
+  const name = $("appName").value.trim(), num = $("appNumber").value.trim();
+  if (!name || !num) { toast("⚠️ " + T("schemeName") + " & " + T("refNo")); return; }
+  const l = store.get("apps", []);
+  l.unshift({ name, num, s: +$("appStatus").value, date: new Date().toLocaleDateString() });
+  store.set("apps", l);
+  $("appName").value = ""; $("appNumber").value = "";
+  renderTracker(); renderDashboard(); renderAlertsPage();
+  toast("✅ " + T("saveApp"));
+}
+
+/* =========================================================
+   MISSED BENEFIT ALERT SYSTEM
+   ========================================================= */
+function getMissedAlerts() {
+  const dismissed = store.get("dismissedAlerts", []);
+  const apps = store.get("apps", []).map(a => a.name.toLowerCase());
+  const hist = store.get("searchHistory", []);
+  const prof = store.get("situationProfile", {});
+  const alerts = [];
+  const seen = new Set();
+
+  const push = (s, reason) => {
+    if (!s || seen.has(s.id) || dismissed.includes(s.id)) return;
+    if (apps.some(an => an.includes(s.n[0].toLowerCase()) || an.includes(nm(s).toLowerCase()))) return;
+    seen.add(s.id);
+    alerts.push({ s, reason });
+  };
+
+  hist.forEach(h => {
+    if (h.id != null) push(S.find(x => x.id === h.id), "Based on viewed scheme");
+    if (h.q) {
+      const m = S.find(x => (x.n.join(" ") + " " + x.kw.join(" ")).toLowerCase().includes(h.q));
+      if (m) push(m, "Based on recent search: '" + h.q + "'");
+    }
+  });
+
+  if (prof.roles && prof.roles.length) {
+    S.filter(s => prof.roles.some(r => s.tags.roles.includes(r))).forEach(s => push(s, "Matches your family profile"));
+  }
+
+  // Starter urgent deadlines so alerts are immediately useful
+  [0, 7, 6, 9, 4, 10].forEach(id => push(S.find(x => x.id === id), "Upcoming rural deadline"));
+
+  return alerts.sort((a, b) => a.s.daysLeft - b.s.daysLeft).slice(0, 5);
+}
+
+function renderAlertsPage() {
+  const alerts = getMissedAlerts();
+  const box = $("missedAlertsList");
+  box.replaceChildren();
+  if (!alerts.length) {
+    box.appendChild(el("p", T("none")));
+  } else {
+    alerts.forEach(({ s, reason }) => {
+      const c = el("div", null, "alert-card");
+      const top = el("div");
+      top.style.cssText = "display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap";
+      top.append(el("strong", s.ic + " " + nm(s)), el("span", "⚠️ " + s.daysLeft + " " + T("daysLeft"), "badge danger"));
+      c.append(top, el("p", "📌 " + reason + " · " + s.benefit));
+      const btns = el("div"); btns.style.cssText = "display:flex;flex-wrap:wrap;gap:6px";
+      const b1 = el("button", T("view"), "sm"); b1.onclick = () => details(s.id);
+      const b2 = el("button", T("startTracking"), "accent sm"); b2.onclick = () => quickTrackScheme(s);
+      const b3 = el("button", "🔊 " + T("listen"), "ghost sm"); b3.onclick = () => say(nm(s) + ". " + s.daysLeft + " " + T("daysLeft") + ". " + reason);
+      const b4 = el("button", T("dismiss"), "ghost sm");
+      b4.onclick = () => { const d = store.get("dismissedAlerts", []); d.push(s.id); store.set("dismissedAlerts", d); renderAlertsPage(); renderDashboard(); };
+      btns.append(b1, b2, b3, b4);
+      c.appendChild(btns);
+      box.appendChild(c);
+    });
+  }
+
+  const hist = store.get("searchHistory", []).filter(h => h.q);
+  const hBox = $("searchHistoryChips");
+  hBox.replaceChildren(...(hist.length ? hist.map(h => {
+    const b = el("button", "🔍 " + h.q, "chip");
+    b.onclick = () => { $("search").value = h.q; renderSchemes(); navigate("schemes"); };
+    return b;
+  }) : [el("span", T("none"))]));
+}
+function clearSearchHistory() {
+  store.set("searchHistory", []);
+  renderAlertsPage(); renderDashboard();
+}
+
+/* =========================================================
+   APPLICATION REJECTOR (PRE-CHECK & FIXER WITH ← BACK)
+   ========================================================= */
+let rejTab = "precheck", rejShowingResult = false;
+function switchRejectorTab(tab) {
+  rejTab = tab;
+  rejShowingResult = false;
+  $("tabPrecheck").classList.toggle("on", tab === "precheck");
+  $("tabFixer").classList.toggle("on", tab === "fixer");
+  $("rejPrecheckPanel").style.display = tab === "precheck" ? "block" : "none";
+  $("rejFixerPanel").style.display = tab === "fixer" ? "block" : "none";
+  resetRejPrecheckView();
+  resetRejFixerView();
+  if (tab === "fixer" && activeRejectorApp) {
+    $("fixerAppBanner").replaceChildren(el("div", "📌 " + activeRejectorApp.name + " (" + activeRejectorApp.num + ")", "next-action-box"));
+  }
+}
+function resetRejPrecheckView() {
+  rejShowingResult = false;
+  $("rejPrecheckForm").style.display = "block";
+  $("rejPrecheckResult").style.display = "none";
+}
+function resetRejFixerView() {
+  rejShowingResult = false;
+  $("rejFixerForm").style.display = "block";
+  $("rejFixerResult").style.display = "none";
+}
+function rejectorBack() {
+  if (rejShowingResult) {
+    if (rejTab === "precheck") resetRejPrecheckView();
+    else resetRejFixerView();
+  } else {
+    goBack();
+  }
+}
+
+function renderRejector() {
+  $("rejSchemeSelect").replaceChildren(...S.map(s => { const o = el("option", s.ic + " " + nm(s)); o.value = s.id; return o; }));
+  $("rejChecklist").replaceChildren(...REJ_CHECKS.map(ch => {
+    const l = el("label"), c = document.createElement("input");
+    c.type = "checkbox"; c.dataset.k = ch.k; c.checked = true;
+    l.append(c, el("span", ch.l[li] || ch.l[0]));
+    return l;
+  }));
+  $("rejReasonSelect").replaceChildren(...REJ_REASONS.map(r => { const o = el("option", r.l[li] || r.l[0]); o.value = r.k; return o; }));
+}
+
+function calculateRisk() {
+  const s = S.find(x => x.id === +$("rejSchemeSelect").value) || S[0];
+  const have = store.get("myDocs", []);
+  const missingDocs = s.docs.filter(d => !have.includes(d));
+  const checks = [...document.querySelectorAll("#rejChecklist input")];
+  const failed = checks.filter(c => !c.checked);
+
+  const riskPct = Math.min(100, Math.round((failed.length * 18) + (missingDocs.length * 10)));
+  const level = riskPct <= 20 ? "LOW RISK ✅" : riskPct <= 55 ? "MEDIUM RISK ⚠️" : "HIGH RISK 🚨";
+  const cls = riskPct <= 20 ? "ok" : riskPct <= 55 ? "warn" : "danger";
+
+  rejShowingResult = true;
+  $("rejPrecheckForm").style.display = "none";
+  $("rejPrecheckResult").style.display = "block";
+
+  const out = $("riskOutput");
+  out.replaceChildren();
+  const box = el("div", null, "risk-box");
+  box.append(el("h3", s.ic + " " + nm(s)), el("span", level + " (" + riskPct + "%)", "badge " + cls));
+  const bar = el("div", null, "bar");
+  const fill = document.createElement("i");
+  fill.style.width = riskPct + "%";
+  fill.style.background = riskPct <= 20 ? "var(--ok)" : riskPct <= 55 ? "var(--acc)" : "var(--danger)";
+  bar.appendChild(fill);
+  box.appendChild(bar);
+
+  const ul = el("ul"); ul.style.margin = "10px 0 0 20px";
+  if (missingDocs.length) ul.appendChild(el("li", "📄 " + T("need") + ": " + missingDocs.map(dn).join(", ")));
+  failed.forEach(u => {
+    const item = REJ_CHECKS.find(x => x.k === u.dataset.k);
+    ul.appendChild(el("li", "❌ Fix: " + (item.l[li] || item.l[0])));
+  });
+  if (!missingDocs.length && !failed.length) {
+    box.appendChild(el("p", "✅ All checks passed! Your application is safe to submit."));
+  } else {
+    box.appendChild(ul);
+  }
+  out.appendChild(box);
+  say(level);
+}
+
+function showFixPlan() {
+  const key = $("rejReasonSelect").value;
+  const r = REJ_REASONS.find(x => x.k === key) || REJ_REASONS[0];
+  rejShowingResult = true;
+  $("rejFixerForm").style.display = "none";
+  $("rejFixerResult").style.display = "block";
+
+  const out = $("fixPlanOutput");
+  out.replaceChildren();
+  const box = el("div", null, "risk-box");
+  const pre = el("p", r.fix); pre.style.whiteSpace = "pre-line";
+  const row = el("div"); row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:12px";
+  const bL = el("button", "🔊 " + T("listen"), "ghost sm"); bL.onclick = () => say(r.fix);
+  const aM = el("a"); aM.href = "https://www.google.com/maps/search/e-Sevai+centre+near+me"; aM.target = "_blank"; aM.rel = "noopener";
+  aM.appendChild(el("button", T("centre"), "sm"));
+  row.append(bL, aM);
+  box.append(el("h3", "🔧 " + (r.l[li] || r.l[0])), pre, row);
+  out.appendChild(box);
+}
+
+/* =========================================================
+   FULL-WEBSITE VOICE CONTROL & TTS
+   ========================================================= */
+function renderVoiceChips() {
+  const chips = [
+    ["⊞ " + T("dash"), () => executeVoiceCommand("dash")],
+    ["🧭 " + T("finder"), () => executeVoiceCommand("finder")],
+    ["📋 " + T("schemes"), () => executeVoiceCommand("schemes")],
+    ["🚀 " + T("tracker"), () => executeVoiceCommand("tracker")],
+    ["⏰ " + T("alerts"), () => executeVoiceCommand("alerts")],
+    ["🛡️ " + T("rejector"), () => executeVoiceCommand("rejector")],
+    ["← " + T("back"), () => executeVoiceCommand("back")]
+  ];
+  $("voiceChips").replaceChildren(...chips.map(([lbl, fn]) => {
+    const b = el("button", lbl, "chip"); b.type = "button"; b.onclick = fn; return b;
+  }));
+}
+
+function executeVoiceCommand(raw) {
+  const q = raw.toLowerCase().trim();
+  $("voiceStatusPill").textContent = "🗣️ " + raw;
+
+  // 1. Back command in all 10 languages
+  if (["back","go back","previous","பின்செல்","पीछे","వెనక్కి","ಹಿಂದೆ","मागे","പിന്നോട്ട്","واپس","পেছনে","પાછળ"].some(w => q.includes(w))) {
+    goBack(); say(T("back")); return;
+  }
+
+  // 2. Language switch by voice
+  const langMap = [
+    [0, ["english","இங்கிலீஷ்","अंग्रेजी"]], [1, ["tamil","தமிழ்","तमिल"]],
+    [2, ["hindi","हिन्दी","हिंदी"]], [3, ["telugu","తెలుగు","तेलुगु"]],
+    [4, ["kannada","ಕನ್ನಡ","कन्नड़"]], [5, ["marathi","मराठी"]],
+    [6, ["malayalam","മലയാളം","मलयालम"]], [7, ["urdu","اردو","उर्दू"]],
+    [8, ["bengali","বাংলা","बंगाली"]], [9, ["gujarati","ગુજરાતી","गुजराती"]]
+  ];
+  for (const [idx, kws] of langMap) {
+    if (kws.some(w => q.includes(w))) {
+      li = idx; $("language").value = li; store.set("li", li); applyLang();
+      say(T("dash")); toast("🌐 Language switched"); return;
+    }
+  }
+
+  // 3. Read page aloud
+  if (["read","speak page","படி","पढ़","చదవ","ಓದಿ","वाचा","വായിക്ക","پڑھ","পড়","વાંચ"].some(w => q.includes(w))) {
+    readCurrentPage(); return;
+  }
+
+  // 4. Navigate to any module
+  for (const p of PAGES) {
+    if (q.includes(p) || (UI[p] && UI[p].some(lbl => q.includes(lbl.toLowerCase())))) {
+      navigate(p); say(T(p)); return;
+    }
+  }
+
+  // 5. Search schemes by voice & log to Missed Benefit Alerts
+  const sc = S.find(s => s.n.some(n => q.includes(n.toLowerCase())) || s.kw.some(k => q.includes(k)));
+  if (sc) {
+    $("search").value = nm(sc);
+    logSearchHistory(q, sc.id);
+    renderSchemes(); renderAlertsPage(); renderDashboard();
+    navigate("schemes");
+    say(nm(sc) + ". " + sc.benefit);
+    return;
+  }
+
+  // Fallback to Assistant
+  navigate("bot");
+  $("chatInput").value = raw;
+  send();
+  say(lastAnswer);
+}
+
+function listenSpeech(cb) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast("🎙 Voice recognition not supported in this browser. Tap a quick chip below."); return; }
+  const r = new SR();
+  r.lang = VL[li];
+  r.interimResults = false;
+  $("voiceMainBtn").classList.add("listening");
+  $("voiceStatusPill").textContent = "🎙 Listening (" + VL[li] + ")...";
+  r.onresult = e => cb(e.results[0][0].transcript);
+  r.onerror = () => { $("voiceStatusPill").textContent = T("voiceReady"); };
+  r.onend = () => { $("voiceMainBtn").classList.remove("listening"); };
+  r.start();
+}
+function startGlobalVoice() { listenSpeech(txt => executeVoiceCommand(txt)); }
+
+function say(t) {
+  if (!t || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = VL[li]; u.rate = 0.88;
+  u.onstart = () => { isSpeaking = true; };
+  u.onend = () => { isSpeaking = false; };
+  speechSynthesis.speak(u);
+}
+function readCurrentPage() {
+  const p = document.querySelector(".page.on");
+  if (p) say(p.innerText.replace(/\s+/g, " ").slice(0, 700));
+}
+function toggleReadAloud() {
+  if (isSpeaking && "speechSynthesis" in window) {
+    speechSynthesis.cancel(); isSpeaking = false;
+  } else {
+    readCurrentPage();
+  }
+}
+
+/* =========================================================
+   CHAT ASSISTANT & GRIEVANCE
+   ========================================================= */
+function renderChatChips() {
+  const qs = ["Eligibility?", "Documents for Scholarship?", "How to apply?", "Track status"];
+  $("chatQuickChips").replaceChildren(...qs.map(q => {
+    const b = el("button", q, "chip");
+    b.onclick = () => { $("chatInput").value = q; send(); };
+    return b;
+  }));
+}
+function addMsg(t, c) {
+  const m = el("div", t, "message " + c), l = $("chatLog");
+  l.appendChild(m); l.scrollTop = l.scrollHeight;
+}
+function answer(raw) {
+  const q = raw.toLowerCase();
+  const sc = S.find(s => s.n.some(n => q.includes(n.toLowerCase())) || s.kw.some(k => q.includes(k)));
+  if (sc) { logSearchHistory(q, sc.id); renderAlertsPage(); renderDashboard(); }
+  if (has(q, KW.elig)) return T("aElig");
+  if (has(q, KW.docs)) return T("reqdocs") + ": " + (sc ? sc.docs : ["Identity Proof","Income Certificate","Community Certificate","Bank Passbook"]).map(dn).join(", ");
+  if (has(q, KW.apply)) return L("steps").map((s, i) => (i + 1) + ". " + s).join("\n");
+  if (has(q, KW.status)) return T("aStatus");
+  if (sc) return sc.ic + " " + nm(sc) + " (" + sc.benefit + ")\n" + T("reqdocs") + ": " + sc.docs.map(dn).join(", ") + "\n" + T("open") + ": " + sc.url;
+  return T("welcome");
+}
+function send() {
+  const i = $("chatInput"), q = i.value.trim();
+  if (!q) return;
+  addMsg(q, "user"); i.value = "";
+  lastAnswer = answer(q);
+  addMsg(lastAnswer, "bot");
+}
+
+function renderG() {
+  $("gList").replaceChildren(...store.get("grv", []).map((g, idx) => {
+    const d = el("div", null, "item");
+    const del = el("button", T("remove"), "ghost sm");
+    del.style.marginTop = "6px";
+    del.onclick = () => { const arr = store.get("grv", []); arr.splice(idx, 1); store.set("grv", arr); renderG(); };
+    d.append(el("small", g.date), el("p", g.text), del);
+    return d;
+  }));
+}
+
+/* =========================================================
+   WIRING & INITIALIZATION
+   ========================================================= */
+$("language").onchange = e => { li = +e.target.value; store.set("li", li); applyLang(); };
+$("search").oninput = () => {
+  const q = $("search").value.trim().toLowerCase();
+  if (q.length >= 3) { logSearchHistory(q, null); renderAlertsPage(); renderDashboard(); }
+  renderSchemes();
+};
+$("searchMicBtn").onclick = () => listenSpeech(txt => { $("search").value = txt; logSearchHistory(txt, null); renderSchemes(); renderAlertsPage(); renderDashboard(); });
+$("mBtn").onclick = showDocsResults;
+$("sendBtn").onclick = send;
+$("micBtn").onclick = () => listenSpeech(txt => { $("chatInput").value = txt; send(); });
+$("listenBtn").onclick = () => say(lastAnswer);
+$("chatInput").onkeydown = e => { if (e.key === "Enter") send(); };
+$("appBtn").onclick = addApp;
+$("calcRiskBtn").onclick = calculateRisk;
+$("getFixPlanBtn").onclick = showFixPlan;
+$("fixerMicBtn").onclick = () => listenSpeech(txt => {
+  const q = txt.toLowerCase();
+  if (q.includes("bank") || q.includes("aadhaar")) $("rejReasonSelect").value = "dbt";
+  else if (q.includes("name") || q.includes("birth")) $("rejReasonSelect").value = "mismatch";
+  else if (q.includes("blur") || q.includes("unclear")) $("rejReasonSelect").value = "blurry";
+  showFixPlan();
+});
+$("gBtn").onclick = () => {
+  const t = $("gText").value.trim(); if (!t) return;
+  const g = store.get("grv", []); g.unshift({ text: t, date: new Date().toLocaleDateString() });
+  store.set("grv", g.slice(0, 20)); $("gText").value = ""; renderG(); toast("✅ " + T("submit"));
+};
+$("gMicBtn").onclick = () => listenSpeech(txt => { $("gText").value = txt; });
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
+window.addEventListener("hashchange", () => {
+  const h = location.hash.slice(1);
+  if (PAGES.includes(h) && h !== currentPage) navigate(h, false);
+});
+
+/* Boot */
+applyTheme();
+li = store.get("li", 0);
+if (li < 0 || li >= LANG_CODES.length) li = 0;
+$("language").value = li;
+const initHash = location.hash.slice(1);
+currentPage = PAGES.includes(initHash) ? initHash : "dash";
+applyLang();
+renderG();
+restartSlider();
+</script>
+</body>
+</html>

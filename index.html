@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Makkal Sevai - public service and agriculture information portal.">
+  <title>Makkal Sevai | Public Service Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Makkal Sevai home">
+      <span class="brand-tamil">மக்கள் சேவை</span>
+      <span class="brand-english">MAKKAL SEVAI</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation"
+            aria-expanded="false" aria-controls="navMenu">☰</button>
+    <nav id="navMenu" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#agriculture">Agriculture</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="tagline">YOUR SERVICE, OUR PRIORITY</p>
+        <h1>Welcome to <span>Makkal Sevai</span></h1>
+        <h2>Serving People, Building a Better Tomorrow</h2>
+        <p>Explore public-service information, government-scheme resources and agriculture information in one place.</p>
+        <a class="btn" href="#services">Explore Services</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>About Makkal Sevai</h2>
+      <div class="underline"></div>
+      <p class="about-text">
+        Makkal Sevai is an independent informational website designed to help people
+        discover public services, understand welfare schemes and find useful resources.
+        Our goal is to make information simple and accessible to everyone.
+      </p>
+    </section>
+
+    <section class="section services" id="services">
+      <h2>Our Services</h2>
+      <div class="underline"></div>
+      <div class="card-grid">
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">📄</div>
+          <h3>Certificate Services</h3>
+          <p>Find information about community, income and other certificates.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🏛️</div>
+          <h3>Government Schemes</h3>
+          <p>Explore information about public welfare schemes and eligibility.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">💻</div>
+          <h3>Online Services</h3>
+          <p>Find useful online public-service resources and official portals.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🎓</div>
+          <h3>Education Support</h3>
+          <p>Discover education-related schemes and opportunities.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section agriculture" id="agriculture">
+      <h2>Agriculture Services</h2>
+      <div class="underline"></div>
+      <div class="card-grid agriculture-grid">
+        <article class="agri-card">
+          <span aria-hidden="true">🌾</span>
+          <h3>Farmer Support</h3>
+          <p>Useful information and resources for farmers.</p>
+        </article>
+        <article class="agri-card">
+          <span aria-hidden="true">🌱</span>
+          <h3>Crop Information</h3>
+          <p>Learn about crops, farming methods and cultivation.</p>
+        </article>
+        <article class="agri-card">
+          <span aria-hidden="true">🚜</span>
+          <h3>Agriculture Schemes</h3>
+          <p>Explore agriculture-related government schemes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <h2>Contact Us</h2>
+      <div class="underline"></div>
+      <p>Have a question? Send us a message.</p>
+      <form id="contactForm">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" placeholder="Your Name" required>
+        <label for="email">Your email</label>
+        <input type="email" id="email" name="email" placeholder="Your Email" required>
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Subject" required>
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Submit Message</button>
+      </form>
+      <p id="formMessage" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <h3>MAKKAL SEVAI</h3>
+    <p>Serving People with Information and Support.</p>
+    <p>© <span id="year"></span> Makkal Sevai. All Rights Reserved.</p>
+    <p class="disclaimer">Independent informational website. Not an official government portal.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
